@@ -7,6 +7,7 @@ import {AttentionView} from './AttentionView';
 import {VirtualSurface} from './VirtualSurface';
 import {StreamDeckSurface, deckModel} from './StreamDeckSurface';
 import {isDesktop} from './desktop';
+import {MinimizeWindow} from './MinimizeWindow';
 import {DesktopControls} from './DesktopControls';
 import {ExploreMenu} from './ExploreMenu';
 import {useLiveDemo} from './liveDemo';
@@ -151,6 +152,7 @@ export function LiveApp() {
           aria-label="Sound" title={audio.enabled ? 'Mute all sound' : 'Enable sound'}>
           {audio.enabled ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
         </button> : null}
+        {padFocused ? <MinimizeWindow /> : null}
         {agentsConnected ? <button className="textButton padFocusButton" title={padFocused ? 'Restore workspace' : 'Maximize pad'}
           aria-label={padFocused ? 'Restore workspace' : 'Maximize pad'} aria-pressed={padFocused}
           onClick={() => setPadFocused(!padFocused)}>{padFocused ? <Minimize2 /> : <Maximize2 />}</button> : null}

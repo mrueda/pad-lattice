@@ -2,6 +2,16 @@ import {recordRequestFailure} from './diagnostics';
 
 export const isDesktop = () => typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
 
+export async function desktopPlatform(): Promise<string> {
+  const {invoke} = await import('@tauri-apps/api/core');
+  return invoke<string>('desktop_platform');
+}
+
+export async function minimizeWindow(): Promise<void> {
+  const {invoke} = await import('@tauri-apps/api/core');
+  await invoke('minimize_window');
+}
+
 export async function desktopRequest<T>(method: string, params: object = {}): Promise<T> {
   const {invoke} = await import('@tauri-apps/api/core');
   try {return await invoke<T>('desktop_request', {method, params});}

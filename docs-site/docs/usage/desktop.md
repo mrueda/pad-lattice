@@ -8,6 +8,10 @@ authenticate Codex CLI separately on the same computer.
 
 <DesktopWalkthrough />
 
+On Linux, the **minus button at the top right** minimizes the window while
+Codex connections and paired devices keep working. Restore it from Ubuntu's
+dock. Closing the app stops its service and requires devices to pair again.
+
 ## Find Conversations
 
 Select **Connect** beside a chat under **Codex conversations**.

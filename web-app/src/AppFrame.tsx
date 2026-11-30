@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ExternalLink} from 'lucide-react';
 import {isDesktop, openProjectLink} from './desktop';
+import {MinimizeWindow} from './MinimizeWindow';
 
 export function PageFrame({
   children,
@@ -38,6 +39,7 @@ export function PageFrame({
             {connectionLabel}
           </span> : <span className={connected ? 'connectionDot connected' : 'connectionDot'} aria-hidden="true" />}
           <span>{modeLabel}</span>
+          {!padOnly && isDesktop() ? <MinimizeWindow /> : null}
         </div>
       </header>
       {children}

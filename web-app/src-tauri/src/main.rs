@@ -13,6 +13,16 @@ struct Desktop {
     engine: Result<Arc<Engine>, String>,
 }
 
+#[tauri::command]
+fn desktop_platform() -> &'static str {
+    std::env::consts::OS
+}
+
+#[tauri::command]
+fn minimize_window(window: tauri::WebviewWindow) -> Result<(), String> {
+    window.minimize().map_err(|error| error.to_string())
+}
+
 fn project_link(destination: &str) -> Result<&'static str, String> {
     match destination {
         "docs" => Ok("https://mrueda.github.io/pad-lattice/"),
@@ -115,6 +125,8 @@ fn main() {
     #[cfg(not(feature = "native-smoke"))]
     let builder = builder.invoke_handler(tauri::generate_handler![
         desktop_request,
+        desktop_platform,
+        minimize_window,
         choose_path,
         save_profile_report,
         open_project_link
@@ -123,6 +135,8 @@ fn main() {
     let builder = builder
         .invoke_handler(tauri::generate_handler![
             desktop_request,
+            desktop_platform,
+            minimize_window,
             choose_path,
             save_profile_report,
             open_project_link,
