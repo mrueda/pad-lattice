@@ -50,7 +50,7 @@ See [Control Codex](./control-codex.md) for the symbols and action limits.
 See the [Device Catalog](./device-catalog.md) for supported and experimental hardware.
 
 - **Launchpad:** connect it over USB, then use **Settings > Devices > MIDI controllers > Connect**.
-- **Elgato Stream Deck, XL, or Neo:** install the experimental plugin and pair
+- **Elgato Stream Deck, XL, or Neo:** install the plugin and pair
   once through **Settings > Devices > Stream Deck**. Follow [Stream Deck setup](./stream-deck.md#connect).
 - **Phone or tablet:** use **Settings > Devices > Browsers** to enable network access on
   your trusted private network. Follow [Connect Screens](./connect-browsers.md).

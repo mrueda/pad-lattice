@@ -98,7 +98,7 @@ export function StreamDeckDiagram() {
         </g>;
       })}
     </svg>
-    <figcaption><strong>Top keys select sessions. Bottom keys act on the selected session.</strong><br />MK.2-style example, not physically tested. You choose the key positions.</figcaption>
+    <figcaption><strong>Top keys select sessions. Bottom keys act on the selected session.</strong><br />15-key layout. You choose the key positions.</figcaption>
     <dl className={styles.key}>
       <div><dt>One session per key</dt><dd>Implement, Review, and Tests are three separate Codex conversations. Press one to select it.</dd></div>
       <div><dt>Identity and state</dt><dd>Magenta identifies Review. Its amber exclamation means approval is needed, even before you select it.</dd></div>

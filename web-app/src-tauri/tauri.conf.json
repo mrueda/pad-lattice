@@ -19,6 +19,7 @@
     "active": true,
     "targets": "all",
     "resources": {"engine": "engine"},
+    "linux": {"appimage": {"bundleMediaFramework": true}},
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
     "category": "DeveloperTool",
     "shortDescription": "See and control Codex sessions from a virtual pad or MIDI controller",

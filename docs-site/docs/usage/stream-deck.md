@@ -6,11 +6,12 @@ import {StreamDeckDiagram, StreamDeckModelDiagram} from '@site/src/components/Su
 above the desktop pad, or install the plugin for a physical Elgato controller.
 The on-screen layouts need no hardware or plugin.
 
-:::caution Experimental preview
+:::info Hardware testing
 
-The plugin and starter layouts are **not physically tested** or published to the
-Elgato Marketplace. Automated tests cover packaging, pairing, and actions, not
-installation on real hardware. Use Pad-Lattice **0.2.0 or newer**.
+The **15-key Stream Deck** has been tested with Elgato on macOS and Pad-Lattice
+controlling multiple Codex sessions in an Ubuntu Parallels VM. **XL and Neo remain experimental**
+and need physical testing. The plugin is installed from GitHub, not the Elgato
+Marketplace. Use Pad-Lattice **0.2.0 or newer**.
 
 :::
 
@@ -64,6 +65,9 @@ the page arrow. This indicator is not part of the physical Neo profile.
 
 ## Connect
 
+**Run Pad-Lattice on the computer where Codex runs.** Elgato's app runs on the
+computer with the Stream Deck plugged in. These can be different computers.
+
 The release's **SHA256SUMS** also covers the plugin; see
 [optional download verification](./install.md#optional-verify-your-download).
 
@@ -73,9 +77,20 @@ The release's **SHA256SUMS** also covers the plugin; see
 2. Open Pad-Lattice and connect your Codex conversations.
 3. In Elgato's profile menu, choose the **Pad-Lattice** profile for your model, or add a
    **Pad-Lattice > Session** key to your own layout.
-4. In Pad-Lattice, open **Settings > Devices > Stream Deck > Pair device**.
-5. Select any Pad-Lattice key in Elgato's software. Enter the displayed address
-   and one-use PIN, then press **Pair**. **Pair once for the whole plugin.**
+4. In **Pad-Lattice**, open **Settings > Devices > Stream Deck > Pair device**.
+   Keep the window showing the address and PIN open.
+5. Switch to the **Elgato Stream Deck app**. With your mouse, **single-click an
+   assigned Pad-Lattice key in the on-screen grid**. Do not press a key on the
+   physical controller for this step.
+6. The selected key's settings appear **below the grid**, in the lower part of
+   the Elgato window. Find **Address**, **One-use PIN**, and the **Pair** button.
+7. Copy the address and PIN from Pad-Lattice into those fields, then click
+   **Pair**. **Pair once for the whole plugin**, not once per key.
+
+:::tip Both apps on the same Mac?
+Use the localhost address displayed by Pad-Lattice. Leave network access off;
+you do not need IP addresses, VM settings, or port forwarding.
+:::
 
 The starter layout assigns session numbers already. For a custom layout, set a
 different **Session slot** on each Session key and add the three action keys.
@@ -84,8 +99,53 @@ The plugin requires **macOS 13 or later** or **Windows 10 or later**, with
 **Elgato Stream Deck 7.1 or later**. The plugin does not target Linux, but the
 Pad-Lattice bridge can run on a supported Linux or macOS computer. On the same computer,
 use the displayed localhost address; no network sharing is needed. If the bridge
-is in a VM or on another computer, follow [Connect Screens](./connect-browsers.md)
-and use its reachable private IPv4 address.
+is in a VM, use the steps below.
+
+### Stream Deck on Mac, Codex in Ubuntu VM
+
+Keep **Elgato on the Mac** and **Pad-Lattice alongside Codex in Ubuntu**.
+Do not pair with a second Pad-Lattice instance on the Mac: it cannot discover
+the VM's conversations.
+
+1. In Ubuntu Terminal, run `hostname -I` and note the VM's address, such as
+   `10.211.55.4`.
+2. In Ubuntu's Pad-Lattice, open **Settings > Devices > Stream Deck** and expand
+   **Other computer or VM**. For a direct Mac-to-VM connection, leave
+   **VM shared network unchecked**. This checkbox configures a forwarded address;
+   it does not change Parallels' network mode.
+3. Set **Computer IPv4 address** to the VM address and **Pairing port** to `8001`.
+   Click **Enable network access** (or **Apply network settings**).
+4. On the Mac, open **System Settings > Privacy & Security > Local Network**
+   and allow **Stream Deck**. If you change this permission, fully quit and reopen
+   Elgato's app. Terminal or browser access does not grant permission to Elgato.
+5. Test `http://10.211.55.4:8001` in the Mac's browser, using your actual VM address.
+   Once it opens, click **Pair device** in Ubuntu's Pad-Lattice for a fresh PIN.
+6. In Elgato, click an assigned on-screen key. In its settings **below the grid**,
+   enter that VM address and PIN, then click **Pair**.
+7. In Ubuntu's Pad-Lattice main view, expand **Codex conversations**, refresh if
+   needed, and click **Connect** beside a conversation. Its session key should
+   now show its name and state.
+
+No port forwarding is needed when the Mac can reach the VM directly. For phones
+or computers that cannot reach the VM, follow the
+[Parallels port-forwarding setup](./connect-browsers.md#running-inside-parallels-desktop).
+Use a trusted private network only; never expose the pairing port to the internet.
+
+### If Pairing Fails
+
+- **Cannot reach Pad-Lattice:** check Stream Deck's macOS **Local Network**
+  permission, the address, and whether Pad-Lattice is still running in the VM.
+- **PIN rejected:** create a fresh code in the same Pad-Lattice instance you are
+  connecting to. Codes work once and expire after five minutes.
+- **Paired but no sessions:** connect a conversation in Pad-Lattice's main view.
+- **Testing from Mac Terminal:** use a GET request, not `curl -I` (HEAD is not supported):
+
+  ```bash
+  curl --noproxy '*' -sS -D - --max-time 5 http://10.211.55.4:8001/ -o /dev/null
+  ```
+
+  Replace the address with your VM's. `HTTP/1.1 200 OK` confirms HTTP access from
+  Terminal, not Elgato's permission or successful pairing.
 
 Developers can [build the installer from source](https://github.com/mrueda/pad-lattice/tree/main/integrations/stream-deck).
 Development builds also include it in the **Build desktop installers** artifacts.

@@ -262,7 +262,7 @@ export function DesktopControls({audioEnabled, onAudio, settingsOpen, onSettings
               <button className="textButton" onClick={() => onPairDevice(devicePage === 'stream_deck' ? 'stream_deck' : 'browser')}><QrCode aria-hidden="true" /> Pair device</button>
             </div></div>
             {devicePage === 'stream_deck' ? <dl className="deviceSetupFacts">
-              <div><dt>Integration</dt><dd>Experimental plugin</dd></div>
+              <div><dt>Integration</dt><dd>Stream Deck plugin</dd></div>
               <div><dt>Key configuration</dt><dd>Elgato Stream Deck software</dd></div>
               <div><dt>Starter layouts</dt><dd>15-key, XL, and Neo</dd></div>
               <div><dt>Hardware test</dt><dd>Not yet available</dd></div>

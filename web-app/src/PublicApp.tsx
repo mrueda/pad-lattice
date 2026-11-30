@@ -201,7 +201,7 @@ function PublicExperienceApp({assets}: {assets: ExperienceAssets}) {
             </div> : null}
             {surface !== 'virtual' ? <p className="hardwarePreviewNote">
               <a href={`https://mrueda.github.io/pad-lattice/docs/usage/${surface === 'push' ? 'push' : surface === 'launchpad' ? 'launchpad' : 'stream-deck'}`} target="_top">
-                {surface === 'push' ? 'Push 3 (experimental)' : surface === 'launchpad' ? 'Launchpad Pro Mk1' : 'Stream Deck (experimental)'}</a>
+                {surface === 'push' ? 'Push 3 (experimental)' : surface === 'launchpad' ? 'Launchpad Pro Mk1' : 'Stream Deck'}</a>
               {' '}&middot; Illustrated layout
             </p> : null}
           </div>

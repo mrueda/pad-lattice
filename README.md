@@ -25,7 +25,7 @@ Use the desktop app, a phone or tablet browser, a
 an [Ableton Push 3](https://mrueda.github.io/pad-lattice/docs/usage/push)
 (experimental USB/User Mode profile, new in 0.2.1), or an
 [Elgato Stream Deck](https://mrueda.github.io/pad-lattice/docs/usage/stream-deck)
-(experimental plugin). All share the same visual language. **No hardware is required.**
+(15-key model tested; XL and Neo experimental). All share the same visual language. **No hardware is required.**
 
 <div align="center">
   <img src="docs-site/static/img/human-control-workflow.svg" width="1200" alt="Codex asks for approval, physical and virtual pads light up, and one human press returns a targeted action">

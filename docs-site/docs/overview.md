@@ -34,11 +34,11 @@ you do not need to restart them or install hooks for desktop attachment.
 ## Choose a Surface
 
 The [Device Catalog](./usage/device-catalog.md) covers desktop and browser pads,
-Novation Launchpads, and the experimental Stream Deck plugin. You can use
+Novation Launchpads, and the Stream Deck plugin. You can use
 several surfaces together; they share the selected session and actions.
 
 [Novation Launchpad](./usage/launchpad.md) uses an RGB grid;
-[Elgato Stream Deck](./usage/stream-deck.md) uses LCD keys through an experimental
+[Elgato Stream Deck](./usage/stream-deck.md) uses LCD keys through a
 plugin. The virtual pad provides the same controls without buying hardware.
 Desktop includes **Grid, Stream Deck, XL, and Neo** layouts. Switching the
 on-screen layout preserves the selected chat; it does not pair a physical device.

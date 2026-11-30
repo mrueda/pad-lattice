@@ -25,7 +25,7 @@ const featureLinks = [
   {
     label: 'Physical controllers',
     title: 'Launchpad or Stream Deck',
-    text: 'Use a Launchpad RGB grid or Stream Deck LCD keys. Stream Deck support is experimental and needs hardware testers.',
+    text: 'Use a Launchpad RGB grid or Stream Deck LCD keys. The 15-key Stream Deck is physically tested; XL and Neo need hardware testers.',
     to: '/docs/usage/device-catalog',
   },
 ];
@@ -66,7 +66,7 @@ export default function Home() {
   return (
     <Layout
       title="Physical and virtual control surfaces for AI agents"
-      description="Control Codex CLI sessions from Desktop, phones, tablets, Novation Launchpad, or the experimental Elgato Stream Deck plugin. No hardware required.">
+      description="Control Codex CLI sessions from Desktop, phones, tablets, Novation Launchpad, or the Elgato Stream Deck plugin. No hardware required.">
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.heroGrid}>
@@ -79,7 +79,7 @@ export default function Home() {
                 finished. Connect your open <strong>Codex CLI</strong> chats in the{' '}
                 <strong>desktop app</strong>, then act from its pad, a{' '}
                 <Link to="/docs/usage/launchpad">Novation Launchpad</Link>, a paired phone or tablet,
-                or an <Link to="/docs/usage/stream-deck">Elgato Stream Deck (experimental)</Link>.
+                or an <Link to="/docs/usage/stream-deck">Elgato Stream Deck</Link>.
                 No hardware is required.
               </p>
               <div className={styles.actions}>

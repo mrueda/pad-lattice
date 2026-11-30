@@ -1,6 +1,8 @@
 # Pad-Lattice Stream Deck Plugin
 
-**Experimental; not physically tested or published to the Elgato Marketplace.**
+**15-key Stream Deck tested with multiple Codex sessions: Elgato on macOS,
+Pad-Lattice in an Ubuntu VM.**
+XL and Neo remain experimental. Install from GitHub, not the Elgato Marketplace.
 **One Session key represents one Codex conversation.** Its name and color strip
 identify the session; its glyph shows the state. Press it to select. The white
 border marks which session the separate **Approve**, **Reject**, and **Stop**
@@ -9,13 +11,13 @@ keys control; those action keys also show its name.
 An editable **Pad-Lattice - 15 keys** starter profile places eight sessions
 above Approve, Reject, and Stop. It installs separately without switching your
 current profile. XL has an eight-session profile; Neo has two pages (sessions
-1-5 and 6-8), each with Approve, Reject, and Stop. All profiles are experimental
-and require hardware testing. Other deck sizes need a manual layout. The plugin does not emulate an
+1-5 and 6-8), each with Approve, Reject, and Stop. XL and Neo still require
+hardware testing. Other deck sizes need a manual layout. The plugin does not emulate an
 8x8 controller across the keys or run Demo/Show.
 
 ## Install
 
-Download `pad-lattice-0.2.0.streamDeckPlugin` from the
+Download `pad-lattice-0.2.1.streamDeckPlugin` from the
 [release assets](https://github.com/mrueda/pad-lattice/releases), then open it on
 the computer running Elgato Stream Deck. No Node.js installation is needed to
 use the packaged plugin. Requires Stream Deck 7.1+ and Pad-Lattice 0.2.0+.
@@ -41,7 +43,9 @@ Linux, but the official Stream Deck host application cannot.
 1. Run Pad-Lattice Desktop (or `pad-lattice web`) and connect your Codex sessions.
 2. Choose **Settings > Devices > Stream Deck > Pair device**. Note its address and PIN.
 3. In Elgato's profile menu, choose the **Pad-Lattice** profile for your device. Select any
-   Pad-Lattice key, enter the address and PIN, and press **Pair**.
+   Pad-Lattice key **with your mouse in the on-screen grid**, not on the hardware.
+   Its settings appear **below the grid**. Enter **Address** and **One-use PIN**,
+   then click **Pair**.
 4. For a custom layout, add **Session** keys with different slot numbers and
    **Approve**, **Reject**, and **Stop** keys. Pairing is shared; do not pair every key.
 5. Press a session key to select it. A white border identifies the selection.
@@ -50,7 +54,9 @@ Linux, but the official Stream Deck host application cannot.
 Use the actual displayed port, not necessarily 8765. Same-computer pairing uses
 `http://127.0.0.1:PORT` without enabling LAN access. For a VM or a different
 computer, enable trusted-LAN pairing and use the reachable private IPv4 address;
-see the [connection guide](https://mrueda.github.io/pad-lattice/docs/usage/connect-browsers).
+see the [Stream Deck VM pairing guide](https://mrueda.github.io/pad-lattice/docs/usage/stream-deck#stream-deck-on-mac-codex-in-ubuntu-vm).
+On macOS, allow **Stream Deck** in **System Settings > Privacy & Security > Local Network**.
+Run Pad-Lattice where Codex runs, not necessarily where the controller is plugged in.
 The plugin accepts only HTTP localhost/private IPv4 origins, not arbitrary hosts,
 administrator URLs, public addresses, or reverse-proxy paths.
 

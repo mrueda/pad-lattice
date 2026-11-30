@@ -1,11 +1,11 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "UUID": "io.github.mrueda.pad-lattice",
-  "Name": "Pad-Lattice (Experimental)",
+  "Name": "Pad-Lattice",
   "Version": "0.2.1.0",
   "Author": "mrueda",
   "Description": "Visual state and guarded actions for Codex CLI sessions connected to Pad-Lattice.",
-  "Category": "Pad-Lattice (Experimental)",
+  "Category": "Pad-Lattice",
   "CategoryIcon": "images/category",
   "Icon": "images/plugin",
   "CodePath": "bin/plugin.js",
