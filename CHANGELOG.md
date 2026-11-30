@@ -4,6 +4,7 @@
 
 - Experimental Ableton Push 3 USB/User Mode profile, with a browser simulation
   for Demo, Sandbox, and Show, plus setup and mapping documentation.
+- Fixed Linux desktop audio packaging and added an explicit Minimize button.
 
 ## 0.2.0 - 2026-10-29
 
