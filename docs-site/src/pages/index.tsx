@@ -1,6 +1,7 @@
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import useBaseUrl from '@docusaurus/useBaseUrl';
+import {useEffect, useRef} from 'react';
 import styles from './index.module.css';
 
 const featureLinks = [
@@ -60,8 +61,16 @@ const sceneControls = [
 
 export default function Home() {
   const logoUrl = useBaseUrl('/img/pad-lattice-logo.svg');
-  const workflowUrl = useBaseUrl('/img/human-control-workflow.svg');
-  const workflowMobileUrl = useBaseUrl('/img/human-control-workflow-mobile.svg');
+  const demo = useRef<HTMLVideoElement>(null);
+  const demoUrl = useBaseUrl('/media/codex-approval.mp4');
+  const webmUrl = useBaseUrl('/media/codex-approval.webm');
+
+  useEffect(() => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // When autoplay is blocked, the native controls still allow playback.
+      demo.current?.play().catch(() => {});
+    }
+  }, []);
 
   return (
     <Layout
@@ -136,16 +145,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={styles.workflow} aria-label="A real Pad-Lattice workflow">
+        <section className={styles.workflow} aria-label="Codex CLI approval simulation">
           <div className={styles.workflowInner}>
-            <picture>
-              <source media="(max-width: 640px)" srcSet={workflowMobileUrl} />
-              <img
-                className={styles.workflowImage}
-                src={workflowUrl}
-                alt="Codex asks for approval, physical and virtual pads light up, and one human press returns a targeted action"
-              />
-            </picture>
+            <video
+              ref={demo}
+              className={styles.workflowImage}
+              width={1440}
+              height={900}
+              muted
+              loop
+              playsInline
+              controls
+              aria-label="15-second simulation: select Review and approve its git diff command. Only Review resumes; the other two sessions keep working.">
+              <source src={demoUrl} type='video/mp4; codecs="avc1.640028"' />
+              <source src={webmUrl} type="video/webm" />
+              <a href={demoUrl}>Watch the 15-second approval simulation</a>
+            </video>
           </div>
         </section>
 
