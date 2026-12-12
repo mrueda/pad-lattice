@@ -19,7 +19,7 @@
 
 <div align="center">
   <a href="https://mrueda.github.io/pad-lattice/play/">
-    <img src="assets/codex-approval.gif" width="1088" alt="15-second simulation: select Review on the on-screen pad and approve its git diff command. Only Review resumes; the other two Codex sessions keep working.">
+    <img src="assets/codex-approval.gif" width="760" alt="15-second simulation: select Review on the on-screen pad and approve its git diff command. Only Review resumes; the other two Codex sessions keep working.">
   </a>
 </div>
 
