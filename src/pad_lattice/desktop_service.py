@@ -46,7 +46,7 @@ PREFERENCE_TYPES = {"codex": str, "midi_profile": str, "midi_input": str,
 def valid_preference(key, value):
     return key in PREFERENCE_TYPES and type(value) is PREFERENCE_TYPES[key] and (
         not isinstance(value, str) or len(value) <= 4096) and (
-        key != "surface_layout" or value in {"grid", "stream-deck", "stream-deck-xl", "stream-deck-neo"})
+        key != "surface_layout" or value in {"grid", "apc", "stream-deck", "stream-deck-xl", "stream-deck-neo"})
 
 
 class DesktopSurface(WebSurface):
@@ -156,7 +156,7 @@ class DesktopSurface(WebSurface):
             inputs, outputs = list_midi_ports()
         except (OSError, RuntimeError) as exc:
             inputs, outputs, error = [], [], str(exc)
-        profiles = [{"id": p.id, "status": p.status} for p in ProfileCatalog.load().profiles]
+        profiles = [{"id": p.id, "name": p.name, "status": p.status} for p in ProfileCatalog.load().profiles]
         return {"version": __version__, "settings": self.settings(),
                 "inputs": inputs, "outputs": outputs, "profiles": profiles,
                 "midi": self.midi.profile_id if self.midi else None,

@@ -27,9 +27,9 @@ function usePreference<T>(key: string, initial: T, valid: (value: unknown) => va
 }
 
 const isBoolean = (value: unknown): value is boolean => typeof value === 'boolean';
-export type SurfaceLayout = 'grid' | 'stream-deck' | 'stream-deck-xl' | 'stream-deck-neo';
+export type SurfaceLayout = 'grid' | 'apc' | 'stream-deck' | 'stream-deck-xl' | 'stream-deck-neo';
 const isSurfaceLayout = (value: unknown): value is SurfaceLayout =>
-  value === 'grid' || value === 'stream-deck' || value === 'stream-deck-xl' || value === 'stream-deck-neo';
+  value === 'grid' || value === 'apc' || value === 'stream-deck' || value === 'stream-deck-xl' || value === 'stream-deck-neo';
 
 export function useDesktopPreference(key: 'pad_focused' | 'audio_enabled' | 'light_theme') {
   return usePreference(key, false, isBoolean);

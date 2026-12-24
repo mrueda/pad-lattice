@@ -1,5 +1,6 @@
 import {Check, Square, X} from 'lucide-react';
 import {compileVisualFrame, tokenColor} from './surfaceModel';
+import {ApcIllustration} from './ApcMini';
 import type {SurfaceView} from './types';
 
 // Setup illustrations use the same state glyphs and colors as the live surface.
@@ -22,7 +23,8 @@ function Grid({size = 8}: {size?: number}) {
   })}</g>;
 }
 
-export function DeviceIllustration({kind}: {kind: 'midi' | 'browser' | 'stream_deck'}) {
+export function DeviceIllustration({kind}: {kind: 'midi' | 'browser' | 'stream_deck' | 'apc'}) {
+  if (kind === 'apc') return <ApcIllustration view={view} frame={frame} />;
   return <svg className="deviceIllustration" viewBox="0 0 224 164" role="img"
     aria-label={kind === 'midi' ? 'Launchpad grid controller illustration' : kind === 'stream_deck' ? 'Stream Deck LCD keys illustration' : 'Virtual Pad on a computer and phone illustration'}>
     {kind === 'midi' ? <>

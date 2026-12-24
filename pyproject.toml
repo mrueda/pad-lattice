@@ -17,6 +17,8 @@ keywords = [
   "agent-monitoring",
   "agent-supervision",
   "ai-agents",
+  "akai",
+  "apc-mini-mk2",
   "browser",
   "codex",
   "codex-cli",
@@ -81,6 +83,7 @@ where = ["src"]
 [tool.setuptools.package-data]
 pad_lattice = [
   "device_profiles/*/*/*.json",
+  "devices/compact_glyphs.json",
   "schemas/*.json",
   "web_dist/play/*",
   "web_dist/play/assets/*",

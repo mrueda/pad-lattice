@@ -45,7 +45,7 @@ test('hardware wizard confirms lights, waits for physical input, exports and can
   await desktopBridge(page, (method, params) => {
     methods.push(method);
     if (method === 'status') return {version: '0.2.0', settings: {}, inputs: ['Test input'], outputs: ['Test output'],
-      profiles: [{id: 'novation/launchpad/pro-mk1', status: 'supported'}], midi: null, lan_host: '127.0.0.1'};
+      profiles: [{id: 'novation/launchpad/pro-mk1', name: 'Novation Launchpad Pro Mk1', status: 'supported'}], midi: null, lan_host: '127.0.0.1'};
     if (method === 'profile_test_status') return snapshot();
     if (method === 'profile_test_start') {
       expect(params).toEqual({profile: 'novation/launchpad/pro-mk1', input: 'Test input', output: 'Test output', confirmed: true});
@@ -92,6 +92,47 @@ test('hardware wizard confirms lights, waits for physical input, exports and can
   await expect.poll(() => cancelled).toBe(true);
   expect(methods).not.toContain('surface');
   expect(methods).not.toContain('attach_conversation');
+});
+
+test('APC hardware test shows the Control port and the physical approval pad', async ({page}) => {
+  const profile = {id: 'akai/apc/mini-mk2', name: 'Akai APC mini MK2', status: 'experimental'};
+  const port = 'APC mini mk2 Control';
+  const ports = [port, 'APC mini mk2 Notes'];
+  const prefs: Record<string, unknown> = {};
+  const active = {run_id: 'apc', status: 'running', index: 10, total: 21, results: {},
+    step: {id: 'actions:approve', group: 'actions', key: 'approve', prompt: 'Press APPROVE', seconds_left: 15},
+    surface: message({...idle, selected_state: 'waiting_for_reply', available_actions: ['approve']})};
+  let running = false;
+  await desktopBridge(page, (method, params) => {
+    if (method === 'status') return {version: '0.2.2', settings: prefs, inputs: ports, outputs: ports,
+      profiles: [profile], midi: null, lan_host: '127.0.0.1'};
+    if (method === 'settings') return Object.assign(prefs, params);
+    if (method === 'profile_test_status') return running ? active : null;
+    if (method === 'profile_test_start') {
+      expect(params).toEqual({profile: profile.id, input: port, output: port, confirmed: true});
+      running = true;
+      return active;
+    }
+    if (method === 'profile_test_cancel') { running = false; return null; }
+    return common(method);
+  });
+  await page.goto('/');
+  await page.getByRole('button', {name: 'MIDI: not connected'}).click();
+  await page.getByLabel('Profile', {exact: true}).selectOption({label: 'Akai APC mini MK2 (experimental)'});
+  await expect(page.getByText(/Control.*not Notes/)).toBeVisible();
+  await page.getByLabel('Input', {exact: true}).selectOption(port);
+  await page.getByLabel('Output', {exact: true}).selectOption(port);
+  await page.getByRole('checkbox', {name: 'These ports belong to my controller'}).check();
+  await page.screenshot({path: test.info().outputPath('apc-settings.png'), fullPage: true});
+  await page.getByRole('button', {name: 'Start hardware test'}).click();
+  const preview = page.locator('.hardwareTestPreview .apcSurface');
+  await expect(preview.locator('.matrixPad')).toHaveCount(64);
+  await expect(preview.locator('.matrixPad').first()).toHaveClass(/guidedControl/);
+  await expect(preview.locator('button:enabled')).toHaveCount(0);
+  await page.screenshot({path: test.info().outputPath('apc-test.png'), fullPage: true});
+  await page.getByRole('button', {name: 'Stop test'}).click();
+  await expect.poll(() => running).toBe(false);
+  expect(prefs.surface_layout).toBeUndefined();
 });
 
 test('attention selects the named conversation, preserves age and handles unavailable status', async ({page}) => {

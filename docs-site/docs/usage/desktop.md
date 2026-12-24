@@ -43,7 +43,7 @@ back; hiding lasts for the current app session.
 
 ## Use the Live Pad
 
-Choose **Grid**, **Stream Deck**, **XL**, or **Neo** above the pad. Each controls the same selected
+Choose **Grid**, **APC mini**, **Stream Deck**, **XL**, or **Neo** above the pad. Each controls the same selected
 conversation; switching layouts does not reconnect sessions or change devices.
 The choice is saved and stays available when the pad is maximized.
 **These are on-screen layouts, not hardware connections.** No controller is
@@ -55,7 +55,7 @@ that need attention; it does not change the selected conversation.
 
 *Current desktop interface with simulated chats. Review needs approval; Tests is Ready.*
 
-1. Select the chat's colored Scene button on the right, or its named Session key in a Stream Deck layout.
+1. Select the chat's Scene button on the right, or its named Session key in a Stream Deck layout.
 2. Check **Selected conversation** and the approval details. If details are
    incomplete, review the request in Codex.
 3. Press a lit action when you want to approve, reject, or stop.
@@ -100,7 +100,7 @@ are never repeated automatically.
 | **Refresh chats** | Updates the conversation list. |
 | **Settings > Reload interface** | Reloads the window without disconnecting chats. |
 
-## Connect a Launchpad
+## Connect a MIDI Controller
 
 **Settings > Devices** groups connections into **Browsers**, **MIDI controllers**,
 and **Stream Deck**, with a connected count for each. Browser and Stream Deck
@@ -110,7 +110,8 @@ Connect it over USB, then choose **Settings > Devices > MIDI controllers > Conne
 If automatic detection cannot choose a device, select its profile and ports.
 Experimental profiles must be selected explicitly.
 
-See [Novation Launchpad](./launchpad.md) for models and the control diagram.
+See the control diagrams for [Novation Launchpad](./launchpad.md),
+[Ableton Push 3](./push.md), and [Akai APC mini MK2](./apc.md).
 Disconnecting MIDI does not end your chats; the virtual pad keeps working.
 
 To check an unfamiliar controller, disconnect chats and MIDI, then select explicit
@@ -124,7 +125,7 @@ Open **Settings > Devices > Stream Deck** for the plugin download, pairing, and
 connected plugins. The plugin includes editable 15-key, XL, and Neo layouts;
 customize keys in Elgato's software, not the MIDI page. On the same computer,
 pair with the displayed address and PIN; network access can stay off.
-The plugin is experimental; a hardware-test wizard is not yet available for it.
+The 15-key model is physically tested. XL and Neo remain experimental.
 See [Elgato Stream Deck](./stream-deck.md).
 
 ## Connect a Phone
@@ -151,7 +152,7 @@ without sending an answer to Codex.
 **Show** is an audiovisual exhibition, not an agent simulation. Its grid and
 outer lights form one animation; their colors do not represent connected chats.
 In Stream Deck-style views, 8, 15, or 32 keys display a reduced version of the grid.
-The same Demo and Show work in all four desktop layouts. This does not mean
+The same Demo and Show work in all desktop layouts. This does not mean
 the physical Stream Deck plugin supports Demo or Show.
 
 Demo & Show is disabled while real sessions are connected. Connecting a session

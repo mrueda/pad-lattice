@@ -138,6 +138,15 @@ class DesktopServiceTest(TestCase):
         self.assertEqual(snapshot["messages"][2]["kind"], "demo")
         self.engine.request("surface", {"protocol": 1, "type": "stop_experience"})
 
+    def test_apc_layout_and_profile_are_independent(self):
+        self.engine.request("settings", {"surface_layout": "apc"})
+        status = self.engine.request("status")
+        self.assertIn({"id": "akai/apc/mini-mk2", "name": "Akai APC mini MK2",
+                       "status": "experimental"}, status["profiles"])
+        self.assertEqual(status["settings"]["surface_layout"], "apc")
+        self.assertNotIn("midi_profile", status["settings"])
+        self.assertIsNone(status["midi"])
+
     def test_attention_reads_daemon_without_blocking_and_rejects_reused_slots(self):
         client = PadLatticeClient(self.engine.socket)
         first, second = AgentIdentity("codex", "attention-first"), AgentIdentity("codex", "attention-second")

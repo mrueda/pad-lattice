@@ -490,6 +490,54 @@ select:focus-visible {
 .pushEncoders > span { width: 50%; aspect-ratio: 1; justify-self: center; border-radius: 50%; background: #151515; border: 2px solid #555; box-shadow: 0 3px 2px #111; }
 .pushScreenButtons > span { aspect-ratio: 4; border: 1px solid #595959; border-radius: 2px; background: #333; }
 .pushDisplay { aspect-ratio: 8; background: #101416; border: 2px solid #414547; border-radius: 2px; }
+
+.virtualSurface.apcSurface {
+  container-type: inline-size;
+  padding: clamp(10px, 3%, 20px);
+  border: 1px solid #525459;
+  border-inline: 6px solid #de2a36;
+  border-radius: 6px;
+  background: #232427;
+  box-shadow: inset 0 2px 0 #ffffff12, 0 5px 0 #101113, 0 15px 25px #0003;
+}
+.apcSurface .hardwareBrand { margin-bottom: 10px; color: #f2f3f5; }
+.apcSurface .hardwareBrand span { font-size: 19px; font-weight: 900; line-height: 1; }
+.apcSurface .hardwareBrand strong { font-size: 14px; font-weight: 600; }
+.apcSurface .surfaceCaption { color: #cad0d5; }
+.apcSurface .surfaceBody { grid-template-columns: minmax(0, 8fr) minmax(0, 1fr); gap: 0; }
+.apcSurface .matrixGrid { aspect-ratio: 1.8; gap: clamp(3px, .75cqw, 6px); }
+.apcSurface .matrixPad { border-radius: 3px; aspect-ratio: auto; min-height: 0; }
+.apcSurface .matrixPad.railControl { display: grid; }
+.apcSurface .railControl > svg { width: auto; height: 65%; }
+.apcSurface .sceneRail { gap: clamp(3px, .75cqw, 6px); justify-items: center; align-items: center; }
+.apcSurface .sceneControl {
+  border-radius: 3px; width: auto; height: 90%; min-height: 0; border-color: #676a70;
+}
+.apcSurface .sceneControl[aria-pressed="true"] { outline: none; }
+.apcSurface .sceneControl[aria-pressed="true"] span { color: #0c2b17; text-shadow: none; }
+.apcSurface .sceneControl:not([aria-pressed="true"]).litControl { box-shadow: inset 0 1px 3px #ffffff18; }
+.apcSurface .sceneControl:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.apcMixer { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin-top: 1.8cqw; }
+.apcChannel { display: grid; justify-items: center; gap: 2cqw; }
+.apcTrack { width: 42%; aspect-ratio: 1; border-radius: 3px; border: 1px solid #55585f; }
+.apcFader {
+  width: 78%; height: 18cqw; position: relative; border-radius: 3px;
+  background: linear-gradient(90deg, transparent 43%, #090a0d 43% 57%, transparent 57%),
+    repeating-linear-gradient(#777b82 0 1px, transparent 1px 1.8cqw) left / 14% 100% no-repeat,
+    #1c1d20;
+}
+.apcFader i {
+  position: absolute; width: 88%; height: 19%; left: 6%; transform: translateY(-50%);
+  border-radius: 2px; border: 1px solid #121316;
+  background: linear-gradient(#48494b, #121316 42%, #eee 42% 57%, #292a2c 57%, #08090b);
+  box-shadow: 0 2px 3px #0009;
+}
+@container (max-width: 460px) {
+  .apcSurface .matrixGrid { aspect-ratio: 1.25; }
+  .apcSurface .sceneControl span { font-size: 12px; }
+  .apcSurface .hardwareBrand span { font-size: 16px; }
+  .apcSurface .railControl > svg { width: 60%; }
+}
 .launchpadSurface :is(.surfaceTop, .surfaceBody, .launchpadBottom) { grid-template-columns: minmax(0, calc((100% - 58px) / 10)) minmax(0, 1fr) minmax(0, calc((100% - 58px) / 10)); }
 .launchpadSurface .surfaceCaption { color: #aab5bd; }
 .reservedRail { display: grid; grid-template-rows: repeat(8, minmax(0, 1fr)); gap: 6px; min-width: 0; }
@@ -1115,7 +1163,7 @@ select:focus-visible {
 .desktopApp .workspace { min-height: 0; overflow: hidden; grid-template-columns: minmax(0, 1.4fr) minmax(340px, .8fr); grid-template-rows: minmax(0, 1fr); }
 .desktopApp .surfaceWorkspace { padding: 24px; align-items: center; container-type: size; }
 .desktopApp:not(.padOnly) .surfaceWorkspace { background: #172123; }
-.desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface) {
+.desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface, .apcSurface) {
   background: #344548; border-color: #657a79;
   box-shadow: inset 0 1px 0 #ffffff24, 0 5px 0 #172325, 0 16px 32px #0005;
 }
@@ -1327,7 +1375,8 @@ select:focus-visible {
 .desktopApp .padFocusWorkspace { grid-template-columns: minmax(0, 1fr); }
 .padFocusWorkspace .contextPane { display: none; }
 .desktopApp .padFocusWorkspace .surfaceWorkspace { align-items: center; padding: 8px; border: 0; }
-.desktopApp .padFocusWorkspace .virtualSurface { width: min(100%, calc(100dvh - 120px)); padding: 8px; border: 0; background: transparent; box-shadow: none; }
+.desktopApp .padFocusWorkspace .virtualSurface { width: min(100%, calc(100dvh - 120px)); }
+.desktopApp .padFocusWorkspace .virtualSurface:not(.apcSurface) { padding: 8px; border: 0; background: transparent; box-shadow: none; }
 .desktopApp .padFocusWorkspace .streamDeckSurface { width: min(100%, 850px, calc(155cqh - 170px)); }
 .desktopApp .padFocusWorkspace .surfaceWorkspace:has(:is(.codexQuestion, .approvalContext, .approvalFallback)) { gap: 16px; }
 .desktopApp .padFocusWorkspace :is(.codexQuestion, .approvalContext, .approvalFallback) { width: 320px; max-width: 40%; max-height: 80cqh; overflow: auto; flex-shrink: 0; }
@@ -1370,12 +1419,12 @@ html[data-theme="dark"] { color-scheme: dark; }
 [data-theme="light"] .publicToolbar .modeSwitch button.active { background: #dcecf2; color: #174c61; }
 [data-theme="light"] :is(.appPage, .surfaceWorkspace, .settingsHeader) { background: #f4f6f8; }
 [data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace { background: #e4eceb; }
-[data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface) {
+[data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface, .apcSurface) {
   background: #c5d0d0; border-color: #e2e8e6;
   box-shadow: inset 0 1px 0 #fff9, 0 5px 0 #667577, 0 16px 32px #0003;
 }
-[data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface) .surfaceCaption { color: #45595b; }
-[data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface) .surfaceFooter span { color: #172d30; }
+[data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface, .apcSurface) .surfaceCaption { color: #45595b; }
+[data-theme="light"] .desktopApp:not(.padOnly) .surfaceWorkspace .virtualSurface:not(.performanceSurface, .apcSurface) .surfaceFooter span { color: #172d30; }
 [data-theme="light"] :is(.appHeader, .appFooter, .contextPane) { background: #fff; border-color: #d4dbe0; }
 [data-theme="light"] .surfaceWorkspace { border-color: #d4dbe0; }
 [data-theme="light"] .brand { color: #202a32; }
@@ -1460,6 +1509,8 @@ html[data-theme="dark"] { color-scheme: dark; }
   .desktopViews .simulationBar { flex: 1 1 100%; }
   .desktopViews .simulationBar > button { white-space: nowrap; }
   .desktopViewActions { flex-wrap: wrap; justify-content: flex-end; width: 100%; }
+  .desktopViews .desktopSurfaceSelector button { padding-inline: 6px; gap: 3px; }
+  .desktopSurfaceSelector { flex-wrap: wrap; }
   .conversationPicker .conversationCounts { flex: 1 1 70%; padding-left: 30px; }
   .conversationPicker .pickerChevron { position: absolute; right: 0; top: 10px; }
   .conversationPicker { position: relative; padding-right: 24px; }

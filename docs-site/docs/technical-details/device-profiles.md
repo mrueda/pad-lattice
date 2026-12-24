@@ -31,8 +31,8 @@ Built-in files follow the same directory hierarchy:
 src/pad_lattice/device_profiles/<manufacturer>/<family>/<model>.json
 ```
 
-The [Launchpad](../usage/launchpad.md#models) and [Push 3](../usage/push.md)
-catalog entries list built-in IDs and their hardware-validation status.
+The [Launchpad](../usage/launchpad.md#models), [Push 3](../usage/push.md), and
+[APC mini MK2](../usage/apc.md) entries list built-in IDs and testing status.
 
 User profiles are loaded recursively from:
 
@@ -47,12 +47,13 @@ cannot silently replace a built-in mapping.
 
 ## Trust Boundary
 
-Schema version 1 accepts only the built-in `midi.palette-grid` driver. Profiles
+Schema version 1 accepts two built-in drivers: `midi.palette-grid` and
+`midi.apc-mini-mk2`. Profiles
 contain data, not executable Python. Adding a new trusted driver requires a
 normal Pad-Lattice code change and review; arbitrary profile directories cannot
 load third-party code.
 
-The generic driver supports:
+The generic `midi.palette-grid` driver supports:
 
 - one explicit 8x8 note or control-change map;
 - static MIDI palette colors;
@@ -167,7 +168,15 @@ below the display, selectors use Scene buttons, and all other controls remain
 untouched. Show uses palette fallback, not Novation RGB SysEx. See the
 [Push mapping and research sources](../usage/push.md).
 
-The optional `capabilities.show_rgb` block applies only to standalone show
+The experimental [APC mini MK2](../usage/apc.md) uses `midi.apc-mini-mk2`.
+On the Control port, grid LED messages use zero-based channel 6 for steady
+color, while presses use channel 0. Top-row notes 56, 57, 59, and 60 are
+actions. Note 58 is the read-only overflow light. The 5x7 glyph starts at
+`(0, 1)`; the final two columns show status and identity. Scene notes 112-119
+select sessions. Show uses Akai RGB range messages and maps the logical
+top lights to the Track buttons below the grid (notes 100-107).
+
+For `midi.palette-grid`, the optional `capabilities.show_rgb` block applies only to standalone show
 frames. It declares an addressed SysEx prefix, the device's maximum channel
 value, and the maximum number of RGB groups per message:
 
@@ -184,7 +193,7 @@ value, and the maximum number of RGB groups per message:
 }
 ```
 
-Profiles without this block use each `ShowColor` fallback through their normal
+Generic profiles without this block use each `ShowColor` fallback through their normal
 palette. Direct RGB never changes daemon rendering or visual-protocol meaning.
 
 ## Discovery and Selection
@@ -205,6 +214,7 @@ arbitrary port. Experimental hardware must be explicit:
 ```bash
 pad-lattice daemon --profile novation/launchpad/mini-mk3
 pad-lattice daemon --profile novation/launchpad/pro-mk3
+pad-lattice daemon --profile akai/apc/mini-mk2
 ```
 
 Use a local profile under development without installing it:

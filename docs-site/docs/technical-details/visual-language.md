@@ -16,13 +16,12 @@ hardware lights; they do not invent new meanings for them.
 ## Reference Surface
 
 LCD-key controllers use the same state glyphs inside individual keys rather
-than spreading one glyph across the whole device. The experimental
+than spreading one glyph across the whole device. The
 [Stream Deck layout](../usage/stream-deck.md) shows one Codex session per Session
 key: its name and color strip identify it, its glyph reports state whether
 selected or not, and a white border marks selection. Separate action keys name
 and control only the selected session. Key positions are configurable; a top
-row of sessions is an example, not a protocol requirement. No new alphabet is
-defined. A compact alphabet for smaller LED grids has not yet been specified.
+row of sessions is an example, not a protocol requirement.
 
 The reference topology is the common Launchpad arrangement: an **8x8 matrix,
 eight top controls, and eight right-side controls**. The browser uses the same
@@ -32,6 +31,11 @@ geometry, so knowledge transfers directly between virtual and physical pads:
 - the right rail contains eight **Agent Scenes**;
 - the rightmost matrix column reports the eight visible agents;
 - the remaining 7x8 matrix renders the selected agent.
+
+The [APC mini MK2](../usage/apc.md) has single-color Scene buttons and no
+top rail. It puts the actions on the top row of RGB pads and uses **5x7**
+versions of the same glyphs below them. Column 7 shows state, column 8 shows
+identity, and the lit Scene button marks selection.
 
 :::note Show temporarily changes the rails
 
@@ -131,7 +135,7 @@ remain recognizable without writing raw session IDs to disk.
 
 ## State Glyphs
 
-The selected-agent canvas is 7x8. These examples use the same renderer as the app.
+The reference canvas is 7x8. These examples use the same renderer as the app.
 
 <StateLegend all />
 

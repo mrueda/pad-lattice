@@ -44,6 +44,7 @@ class DeviceProfileTest(TestCase):
             [profile.id for profile in catalog.profiles],
             [
                 "ableton/push/3",
+                "akai/apc/mini-mk2",
                 "novation/launchpad/mini-mk3",
                 "novation/launchpad/pro-mk1",
                 "novation/launchpad/pro-mk3",
@@ -71,27 +72,33 @@ class DeviceProfileTest(TestCase):
                 self.assertEqual(profile.schema_version, 1)
                 self.assertEqual(profile.visual_protocol, 1)
                 self.assertEqual(profile.selector_capacity, 8)
-                push = profile.id == "ableton/push/3"
+                if profile.family == "APC":
+                    scenes, statuses, show_top = range(112, 120), range(62, 5, -8), range(100, 108)
+                    region = (0, 1, 5, 7)
+                elif profile.family == "Push":
+                    scenes, statuses, show_top = range(36, 44), range(99, 42, -8), range(20, 28)
+                    region = (0, 0, 7, 8)
+                else:
+                    scenes, statuses, show_top = range(89, 18, -10), range(88, 17, -10), range(91, 99)
+                    region = (0, 0, 7, 8)
                 self.assertEqual(
                     [address.number for address in profile.selectors],
-                    list(range(36, 44)) if push else [89, 79, 69, 59, 49, 39, 29, 19],
+                    list(scenes),
                 )
                 self.assertEqual(
                     [address.number for address in profile.statuses],
-                    list(range(99, 42, -8)) if push else [88, 78, 68, 58, 48, 38, 28, 18],
+                    list(statuses),
                 )
                 self.assertEqual(
                     [address.number for address in profile.show_top],
-                    list(range(20, 28)) if push else [91, 92, 93, 94, 95, 96, 97, 98],
+                    list(show_top),
                 )
                 self.assertEqual(
                     [address.number for address in profile.show_right],
-                    list(range(36, 44)) if push else [89, 79, 69, 59, 49, 39, 29, 19],
+                    list(scenes),
                 )
-                self.assertEqual(profile.state_region.x, 0)
-                self.assertEqual(profile.state_region.y, 0)
-                self.assertEqual(profile.state_region.width, 7)
-                self.assertEqual(profile.state_region.height, 8)
+                r = profile.state_region
+                self.assertEqual((r.x, r.y, r.width, r.height), region)
                 self.assertEqual(
                     profile.conformance,
                     frozenset({"core-state", "multi-agent", "actions"}),

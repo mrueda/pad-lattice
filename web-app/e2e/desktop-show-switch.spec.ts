@@ -52,6 +52,17 @@ test('desktop switches layouts during Show without restarting or enabling action
   await expect(deck.locator('button')).toHaveCount(0);
   await switcher.getByRole('button', {name: 'Grid', exact: true}).click();
   await expect(page.locator('.performanceSurface .matrixPad').first()).toHaveCSS('background-color', 'rgb(0, 187, 68)');
+  await switcher.getByRole('button', {name: 'APC mini', exact: true}).click();
+  await expect.poll(() => prefs.surface_layout).toBe('apc');
+  const apc = page.getByLabel('Akai APC mini MK2 layout');
+  await expect(apc.locator('.matrixPad')).toHaveCount(64);
+  await expect(apc.locator('.matrixPad').first()).toHaveCSS('background-color', 'rgb(0, 187, 68)');
+  await expect(apc.locator('button:enabled')).toHaveCount(0);
+  await emitSurface(page, {...nextFrame, top: frame.top.map(() => '#ff00aa'), right: frame.right.map(() => '#00bb44')});
+  await expect(apc.locator('.apcTrack').first()).toHaveCSS('background-color', 'rgb(240, 75, 81)');
+  await expect(apc.locator('.apcTrack').last()).toHaveCSS('background-color', 'rgb(17, 23, 28)');
+  await expect(apc.locator('.sceneControl').first()).toHaveCSS('background-color', 'rgb(96, 218, 121)');
+  await page.screenshot({path: test.info().outputPath('apc-desktop-show.png')});
   await switcher.getByRole('button', {name: 'Stream Deck', exact: true}).click();
   expect(commands).toEqual(before);
   await page.getByRole('button', {name: 'Back to live pad'}).click();

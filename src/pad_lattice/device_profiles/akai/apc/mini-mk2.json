@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "visual_protocol": 1,
+  "id": "akai/apc/mini-mk2",
+  "name": "Akai APC mini MK2",
+  "manufacturer": "Akai",
+  "family": "APC",
+  "model": "mini MK2",
+  "status": "experimental",
+  "driver": "midi.apc-mini-mk2",
+  "ports": {
+    "input": [
+      "^(?!.*(?:MIDIIN2|MIDIOUT2|\\bNotes?\\b)).*\\bAPC[ _-]*mini[ _-]*mk[ _-]*(?:2|ii)\\b[ _-]*\\(?Control\\)?(?: \\d+:0| 0)?$",
+      "^(?!.*(?:MIDIIN2|MIDIOUT2|\\bNotes?\\b)).*\\bAPC[ _-]*mini[ _-]*mk[ _-]*(?:2|ii)\\b\\)?(?: \\(?(?:MIDI |Port )?1\\)?)?(?: \\d+:0| 0)?$"
+    ],
+    "output": [
+      "^(?!.*(?:MIDIIN2|MIDIOUT2|\\bNotes?\\b)).*\\bAPC[ _-]*mini[ _-]*mk[ _-]*(?:2|ii)\\b[ _-]*\\(?Control\\)?(?: \\d+:0| 0)?$",
+      "^(?!.*(?:MIDIIN2|MIDIOUT2|\\bNotes?\\b)).*\\bAPC[ _-]*mini[ _-]*mk[ _-]*(?:2|ii)\\b\\)?(?: \\(?(?:MIDI |Port )?1\\)?)?(?: \\d+:0| 0)?$"
+    ]
+  },
+  "grid": {
+    "kind": "note",
+    "channel": 6,
+    "rows": [
+      [56, 57, 58, 59, 60, 61, 62, 63],
+      [48, 49, 50, 51, 52, 53, 54, 55],
+      [40, 41, 42, 43, 44, 45, 46, 47],
+      [32, 33, 34, 35, 36, 37, 38, 39],
+      [24, 25, 26, 27, 28, 29, 30, 31],
+      [16, 17, 18, 19, 20, 21, 22, 23],
+      [8, 9, 10, 11, 12, 13, 14, 15],
+      [0, 1, 2, 3, 4, 5, 6, 7]
+    ]
+  },
+  "surface": {
+    "state_region": {"x": 0, "y": 1, "width": 5, "height": 7},
+    "showcase": {
+      "top": [
+        {"kind": "note", "number": 100},
+        {"kind": "note", "number": 101},
+        {"kind": "note", "number": 102},
+        {"kind": "note", "number": 103},
+        {"kind": "note", "number": 104},
+        {"kind": "note", "number": 105},
+        {"kind": "note", "number": 106},
+        {"kind": "note", "number": 107}
+      ],
+      "right": [
+        {"kind": "note", "number": 112},
+        {"kind": "note", "number": 113},
+        {"kind": "note", "number": 114},
+        {"kind": "note", "number": 115},
+        {"kind": "note", "number": 116},
+        {"kind": "note", "number": 117},
+        {"kind": "note", "number": 118},
+        {"kind": "note", "number": 119}
+      ]
+    },
+    "actions": {
+      "approve": {"kind": "note", "number": 56, "channel": 6},
+      "reject": {"kind": "note", "number": 57, "channel": 6},
+      "retry": {"kind": "note", "number": 59, "channel": 6},
+      "stop": {"kind": "note", "number": 60, "channel": 6}
+    },
+    "agent_selectors": [
+      {"kind": "note", "number": 112},
+      {"kind": "note", "number": 113},
+      {"kind": "note", "number": 114},
+      {"kind": "note", "number": 115},
+      {"kind": "note", "number": 116},
+      {"kind": "note", "number": 117},
+      {"kind": "note", "number": 118},
+      {"kind": "note", "number": 119}
+    ],
+    "agent_statuses": [
+      {"kind": "note", "number": 62, "channel": 6},
+      {"kind": "note", "number": 54, "channel": 6},
+      {"kind": "note", "number": 46, "channel": 6},
+      {"kind": "note", "number": 38, "channel": 6},
+      {"kind": "note", "number": 30, "channel": 6},
+      {"kind": "note", "number": 22, "channel": 6},
+      {"kind": "note", "number": 14, "channel": 6},
+      {"kind": "note", "number": 6, "channel": 6}
+    ],
+    "indicators": {
+      "overflow": {"kind": "note", "number": 58, "channel": 6}
+    }
+  },
+  "palette": {
+    "off": 0,
+    "idle": 1,
+    "activity": 36,
+    "states": {
+      "idle": {"primary": 1, "summary": 1},
+      "running": {"primary": 41, "summary": 92},
+      "waiting_for_reply": {"primary": 3, "summary": 3},
+      "user_typing": {"primary": 90, "summary": 68},
+      "waiting_for_approval": {"primary": 96, "summary": 126},
+      "success": {"primary": 21, "summary": 76},
+      "error": {"primary": 5, "summary": 120},
+      "cancelled": {"primary": 2, "summary": 117}
+    },
+    "actions": {
+      "approve": {"enabled": 21},
+      "reject": {"enabled": 5},
+      "retry": {"enabled": 41},
+      "stop": {"enabled": 5}
+    },
+    "system": {"overflow": 96}
+  },
+  "accents": [
+    {"name": "cyan", "selected": 37, "unselected": 38},
+    {"name": "magenta", "selected": 53, "unselected": 54},
+    {"name": "lime", "selected": 17, "unselected": 18},
+    {"name": "orange", "selected": 9, "unselected": 61},
+    {"name": "violet", "selected": 49, "unselected": 50},
+    {"name": "teal", "selected": 33, "unselected": 34},
+    {"name": "rose", "selected": 57, "unselected": 58},
+    {"name": "sky", "selected": 40, "unselected": 42}
+  ],
+  "conformance": ["core-state", "multi-agent", "actions"],
+  "messages": {"startup": [], "clear": [], "shutdown": []},
+  "capabilities": {"text_scroll": true}
+}

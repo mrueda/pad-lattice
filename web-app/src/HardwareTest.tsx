@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {Check, Download, FlaskConical, Square, X, SkipForward} from 'lucide-react';
 import {desktopRequest, saveProfileReport} from './desktop';
 import {VirtualSurface} from './VirtualSurface';
+import {apcProfile} from './ApcMini';
 import type {ControlAction, SurfaceMessage} from './types';
 
 interface TestSnapshot {
@@ -101,6 +102,7 @@ export function HardwareTest({profile, input, output, connected, onActiveChange}
       <div className="hardwareTestBody">
         {test.surface ? <div className="hardwareTestPreview" aria-label="Expected controller lights">
           <VirtualSurface frame={test.surface.visual_frame} view={test.surface.view} disabled
+            variant={profile === apcProfile ? 'apc' : 'virtual'}
             guidedAction={test.step?.group === 'actions' ? test.step.key as ControlAction : null}
             guidedSlot={test.step?.group === 'selectors' ? Number(test.step.key) - 1 : null}
             onAction={() => {}} onSelect={() => {}} />

@@ -1,4 +1,5 @@
 import React from 'react';
+import {ApcIllustration} from '../../../web-app/src/ApcMini';
 import {compileVisualFrame, tokenColor} from '../../../web-app/src/surfaceModel';
 import type {AgentState, ControlAction, SessionView, SurfaceView} from '../../../web-app/src/types';
 import styles from './SurfaceVisuals.module.css';
@@ -67,6 +68,20 @@ export function LaunchpadDiagram() {
       <div><dt>Right buttons</dt><dd>Select a session. Here, button 2 selects Review.</dd></div>
       <div><dt>Main grid</dt><dd>The amber exclamation means Review needs permission.</dd></div>
       <div><dt>Last grid column</dt><dd>One status light per session, separate from its identity color.</dd></div>
+    </dl>
+  </figure>;
+}
+
+export function ApcDiagram() {
+  const example = view('waiting_for_approval');
+  return <figure className={styles.figure}>
+    <ApcIllustration view={example} frame={compileVisualFrame(example)} annotated />
+    <figcaption>Scene 2 selects Review. The numbers and symbols are labels for this diagram, not markings on the hardware.</figcaption>
+    <dl className={styles.key}>
+      <div><dt>Right buttons</dt><dd>Select sessions 1 to 8, top to bottom. Only the selected Scene button lights up.</dd></div>
+      <div><dt>Last two columns</dt><dd>State, then identity. In row 2, amber means permission needed and magenta identifies Review.</dd></div>
+      <div><dt>Large symbol</dt><dd>The amber exclamation mark shows that the selected session needs approval.</dd></div>
+      <div><dt>Top row, left to right</dt><dd>Approve, Reject, overflow indicator, Retry, Stop. Here only Approve and Reject are available.</dd></div>
     </dl>
   </figure>;
 }

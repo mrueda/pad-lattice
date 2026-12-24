@@ -20,7 +20,8 @@ from pad_lattice.visual_protocol import (
 )
 
 PROFILE_SCHEMA_VERSION = 1
-SUPPORTED_DRIVERS = frozenset({"midi.palette-grid"})
+APC_MINI_MK2_DRIVER = "midi.apc-mini-mk2"
+SUPPORTED_DRIVERS = frozenset({"midi.palette-grid", APC_MINI_MK2_DRIVER})
 PROFILE_STATUSES = frozenset({"supported", "experimental"})
 CONFORMANCE_LEVELS = frozenset({"core-state", "multi-agent", "actions"})
 
@@ -322,7 +323,12 @@ def parse_profile(data: Any, *, source: str = "<profile>") -> DeviceProfile:
             8,
         ),
     )
-    if state_region.width != STATE_WIDTH or state_region.height != STATE_HEIGHT:
+    if driver == APC_MINI_MK2_DRIVER:
+        if state_region != GridRegion(0, 1, 5, 7):
+            raise ProfileError(f"{source}: APC mini MK2 requires a 5x7 state region at (0, 1)")
+        if grid_kind != "note" or grid_channel != 6 or any(n > 63 for row in rows for n in row):
+            raise ProfileError(f"{source}: APC mini MK2 requires notes 0-63 on LED channel 6")
+    elif state_region.width != STATE_WIDTH or state_region.height != STATE_HEIGHT:
         raise ProfileError(
             f"{source}.surface.state_region must be {STATE_WIDTH}x{STATE_HEIGHT} "
             f"for Visual Protocol {VISUAL_PROTOCOL_VERSION}"
@@ -400,6 +406,19 @@ def parse_profile(data: Any, *, source: str = "<profile>") -> DeviceProfile:
     surface_addresses = [*action_addresses.values(), *selectors, *statuses]
     if overflow_indicator is not None:
         surface_addresses.append(overflow_indicator)
+    if driver == APC_MINI_MK2_DRIVER:
+        # Column 6 separates the glyph from status; column 8 carries identity
+        # because the Scene buttons themselves are monochrome.
+        surface_addresses.extend(
+            MidiAddress(grid_kind, row[x], grid_channel) for row in rows for x in (5, 7)
+        )
+        if (selectors != show_right
+                or set(show_right) != {MidiAddress("note", i) for i in range(112, 120)}
+                or set(show_top) != {MidiAddress("note", i) for i in range(100, 108)}):
+            raise ProfileError(f"{source}: APC mini MK2 requires Track and Scene button rails")
+        if any(address.kind != "note" or address.channel != 6 or address.number > 63
+               for address in surface_addresses if address not in selectors):
+            raise ProfileError(f"{source}: APC mini MK2 controls and indicators must use RGB pads")
     _validate_unique_addresses(surface_addresses, f"{source}.surface")
 
     state_addresses = {
@@ -499,6 +518,8 @@ def parse_profile(data: Any, *, source: str = "<profile>") -> DeviceProfile:
         f"{source}.capabilities.show_rgb",
     )
     if show_rgb is not None:
+        if driver == APC_MINI_MK2_DRIVER:
+            raise ProfileError(f"{source}: APC mini MK2 uses its own RGB encoding")
         show_numbers = [
             *(number for row in rows for number in row),
             *(address.number for address in show_top),

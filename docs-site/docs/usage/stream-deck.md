@@ -71,8 +71,8 @@ computer with the Stream Deck plugged in. These can be different computers.
 The release's **SHA256SUMS** also covers the plugin; see
 [optional download verification](./install.md#optional-verify-your-download).
 
-1. Download `pad-lattice-0.2.1.streamDeckPlugin` from the
-   [v0.2.1 release assets](https://github.com/mrueda/pad-lattice/releases/tag/v0.2.1). Open it on the
+1. Download `pad-lattice-0.2.2.streamDeckPlugin` from the
+   [v0.2.2 release assets](https://github.com/mrueda/pad-lattice/releases/tag/v0.2.2). Open it on the
    computer running **Elgato Stream Deck 7.1+** to install it.
 2. Open Pad-Lattice and connect your Codex conversations.
 3. In Elgato's profile menu, choose the **Pad-Lattice** profile for your model, or add a
@@ -168,5 +168,5 @@ public browser layouts, not in the physical plugin.** Dials and touch strips
 are not supported. Desktop can also show supported numbered Codex questions;
 the hardware plugin currently offers Approve, Reject, and Stop.
 
-A compact alphabet for smaller LED grids remains a future design exploration;
-Stream Deck uses the existing full-resolution glyphs.
+Stream Deck uses the full-resolution glyphs, not the compact
+[APC mini MK2 layout](./apc.md).

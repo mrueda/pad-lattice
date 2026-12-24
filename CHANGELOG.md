@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 - 2026-12-24
+
+- Experimental Akai APC mini MK2 support, with Desktop and browser layouts.
+
 ## 0.2.1 - 2026-11-12
 
 - Experimental Ableton Push 3 USB/User Mode profile, with a browser simulation

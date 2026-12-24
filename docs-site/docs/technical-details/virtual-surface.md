@@ -32,11 +32,11 @@ are sent. Light/dark appearance is saved in this browser; sound is opt-in.
 
 ### Device Layouts
 
-The public **Surface** selector offers Virtual Pad, Launchpad Pro Mk1, and a
-15-key, XL, and Neo Stream Deck examples. Switching keeps the same sessions, selection,
+The public **Surface** selector offers Virtual Pad, Launchpad Pro Mk1, Push 3,
+APC mini MK2, and 15-key, XL, and Neo Stream Deck layouts. Switching keeps the same sessions, selection,
 scenario history, Demo playback position, and Show playback. The Demo pointer follows the
 matching control in each layout. Links can select a view with
-`?surface=launchpad` or `?surface=stream-deck`.
+`?surface=launchpad`, `?surface=push`, `?surface=apc`, or `?surface=stream-deck`.
 
 `VirtualSurface.tsx` renders both grid layouts; `StreamDeckSurface.tsx` puts one
 session glyph in each LCD key. Both use `surfaceModel.ts`, the visual compiler

@@ -35,7 +35,7 @@
     "family": {"$ref": "#/$defs/nonEmptyString"},
     "model": {"$ref": "#/$defs/nonEmptyString"},
     "status": {"enum": ["supported", "experimental"]},
-    "driver": {"const": "midi.palette-grid"},
+    "driver": {"enum": ["midi.palette-grid", "midi.apc-mini-mk2"]},
     "ports": {
       "type": "object",
       "additionalProperties": false,
@@ -84,8 +84,8 @@
           "properties": {
             "x": {"type": "integer", "minimum": 0, "maximum": 7},
             "y": {"type": "integer", "minimum": 0, "maximum": 7},
-            "width": {"const": 7},
-            "height": {"const": 8}
+            "width": {"enum": [5, 7]},
+            "height": {"enum": [7, 8]}
           }
         },
         "actions": {
@@ -223,6 +223,23 @@
           }
         }
       }
+    }
+  },
+  "if": {"properties": {"driver": {"const": "midi.apc-mini-mk2"}}},
+  "then": {
+    "properties": {
+      "grid": {"properties": {"kind": {"const": "note"}, "channel": {"const": 6}}},
+      "surface": {"properties": {
+        "state_region": {"const": {"x": 0, "y": 1, "width": 5, "height": 7}}
+      }},
+      "capabilities": {"not": {"required": ["show_rgb"]}}
+    }
+  },
+  "else": {
+    "properties": {
+      "surface": {"properties": {
+        "state_region": {"properties": {"width": {"const": 7}, "height": {"const": 8}}}
+      }}
     }
   },
   "$defs": {

@@ -17,8 +17,8 @@ hardware testing. Other deck sizes need a manual layout. The plugin does not emu
 
 ## Install
 
-Download `pad-lattice-0.2.1.streamDeckPlugin` from the
-[release assets](https://github.com/mrueda/pad-lattice/releases), then open it on
+Download `pad-lattice-0.2.2.streamDeckPlugin` from the
+[release assets](https://github.com/mrueda/pad-lattice/releases/tag/v0.2.2), then open it on
 the computer running Elgato Stream Deck. No Node.js installation is needed to
 use the packaged plugin. Requires Stream Deck 7.1+ and Pad-Lattice 0.2.0+.
 

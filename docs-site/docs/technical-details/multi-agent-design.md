@@ -23,7 +23,7 @@ update change the intended action target.
 The reference topology has eight top controls, an 8x8 matrix, and eight
 right-side Agent Scene controls. The right rail selects agents; the rightmost
 matrix column retains their compact states. The virtual surface implements it
-directly, while bundled device profiles map it to Launchpad MIDI addresses.
+directly, while bundled device profiles map it to controller-specific MIDI addresses.
 
 ![Three agent sessions mapped through the daemon registry to one explicitly selected Launchpad view](/img/multi-agent-selection.svg)
 
@@ -86,7 +86,7 @@ Pad-Lattice registry.
 An update always changes the matching registry record. It affects the center
 only when that record is selected. The selection diagram above shows both
 outputs: every visible record has a compact state pad, while exactly one record
-drives the 7x8 center glyph and available action rail.
+drives the selected glyph and available actions.
 
 ## Action Flow
 

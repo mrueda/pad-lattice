@@ -28,7 +28,8 @@ Read the request in Codex, select that session, then tap **Approve** or **Reject
 Only that request gets your answer. The other sessions keep working.
 
 **No MIDI hardware required.** Use the desktop pad or pair a phone or tablet.
-Novation Launchpad, Ableton Push 3, and Elgato Stream Deck are optional.
+Optional hardware includes Novation Launchpad, Elgato Stream Deck, Ableton Push 3,
+and [Akai APC mini MK2](https://mrueda.github.io/pad-lattice/docs/usage/apc) (experimental).
 
 ## Get Started
 

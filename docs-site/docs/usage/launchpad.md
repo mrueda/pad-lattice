@@ -34,7 +34,7 @@ describe Demo/Show output, but the Mk3 mappings and visual playback are not
 hardware-verified. Do not assume other Launchpad generations share these mappings.
 
 See [How It Works](./control-codex.md) for selecting sessions and acting on
-requests, or [Desktop MIDI setup](./desktop.md#connect-a-launchpad) for settings.
+requests, or [Desktop MIDI setup](./desktop.md#connect-a-midi-controller) for settings.
 For terminal-only operation, use [CLI Setup](./cli.md).
 
 ## Help Test a Model

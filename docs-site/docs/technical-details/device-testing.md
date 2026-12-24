@@ -15,7 +15,8 @@ write a small JSON report suitable for a GitHub issue.
    on the controller. Each input check has 15 seconds; **Skip check** records a failure.
 4. **Export report** saves JSON through the native file picker. Nothing is uploaded.
 
-The [Launchpad diagram](../usage/launchpad.md) locates the controls.
+See the control diagrams for [Launchpad](../usage/launchpad.md),
+[Push 3](../usage/push.md), or [APC mini MK2](../usage/apc.md).
 All 21 checks must pass. Test presses never reach agents. Leaving the MIDI settings,
 losing the controller, connecting a conversation, or starting playback cancels the
 test and releases its ports. An unresponsive interface is cancelled after 30 seconds.

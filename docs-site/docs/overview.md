@@ -33,22 +33,19 @@ you do not need to restart them or install hooks for desktop attachment.
 
 ## Choose a Surface
 
-The [Device Catalog](./usage/device-catalog.md) covers desktop and browser pads,
-Novation Launchpads, and the Stream Deck plugin. You can use
-several surfaces together; they share the selected session and actions.
+The [Device Catalog](./usage/device-catalog.md) covers virtual pads, the
+[Novation Launchpad](./usage/launchpad.md), [Elgato Stream Deck](./usage/stream-deck.md),
+and experimental [Ableton Push 3](./usage/push.md) and [Akai APC mini MK2](./usage/apc.md)
+profiles. All connected surfaces share the selected session and actions.
 
-[Novation Launchpad](./usage/launchpad.md) uses an RGB grid;
-[Elgato Stream Deck](./usage/stream-deck.md) uses LCD keys through a
-plugin. The virtual pad provides the same controls without buying hardware.
-Desktop includes **Grid, Stream Deck, XL, and Neo** layouts. Switching the
+Desktop includes **Grid, APC mini, Stream Deck, XL, and Neo** layouts. Switching the
 on-screen layout preserves the selected chat; it does not pair a physical device.
 
 ## Try It First
 
 The [public playground](pathname:///play/) includes an autoplay Demo, Sandbox, and
 audiovisual Show. **It is a simulation**, not a connection to your local agents.
-Choose Virtual Pad, Launchpad Pro, or Stream Deck in **Surface** to compare
-layouts without restarting Demo, Sandbox, or Show.
+Use **Surface** to compare layouts without restarting Demo, Sandbox, or Show.
 Sandbox includes parallel work, requests answered elsewhere, and disconnected
 sessions. Each scenario can be restarted; its activity list records what changed.
 

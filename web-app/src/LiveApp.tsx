@@ -35,7 +35,7 @@ export function LiveApp() {
   const [pin, setPin] = useState('');
   const [desktopExperience, setDesktopExperience] = useState<'demo' | 'show' | null>(null);
   const padPreference = useDesktopPreference('pad_focused');
-  const deckPreference = useSurfacePreference();
+  const surfacePreference = useSurfacePreference();
   const setPadFocused = padPreference.save;
   const desktop = isDesktop();
   useEffect(() => {
@@ -59,7 +59,8 @@ export function LiveApp() {
     && (desktop ? !exploring && !settingsOpen : !demoActive && !showMode);
   const approvalEnabled = desktop && !exploring && !settingsOpen && live.controlsReady
     && view.selected_state === 'waiting_for_approval';
-  const deckView = desktop && deckPreference.value !== 'grid';
+  const deckView = desktop && surfacePreference.value.startsWith('stream-deck');
+  const apcView = desktop && surfacePreference.value === 'apc';
   const padFocused = desktop && agentsConnected && padPreference.value;
   useEffect(() => {
     if (!padFocused) return;
@@ -129,7 +130,7 @@ export function LiveApp() {
       {audio.error ? <p className="desktopError" role="alert">{audio.error}</p> : null}
       {padPreference.error ? <p className="desktopError" role="alert">{padPreference.error}</p> : null}
       {themePreference.error ? <p className="desktopError" role="alert">{themePreference.error}</p> : null}
-      {deckPreference.error ? <p className="desktopError" role="alert">{deckPreference.error}</p> : null}
+      {surfacePreference.error ? <p className="desktopError" role="alert">{surfacePreference.error}</p> : null}
       {live.connection !== 'connected' && live.connection !== 'pairing_required' ? <div className="connectionRecovery" role="status">
         <WifiOff aria-hidden="true" />
         <span>{live.paused ? live.error : live.connection === 'connecting' ? 'Connecting to Pad-Lattice...' : 'Desktop disconnected.'}</span>
@@ -140,13 +141,15 @@ export function LiveApp() {
           <button className="textButton" onClick={() => {audio.stop(); live.stopExperience(); setDesktopExperience(null);}}><ArrowLeft /> Back to live pad</button></div> : null}
         <div className="desktopViewActions">
         <div className="desktopSurfaceSelector" role="group" aria-label="Surface layout">
-          <button type="button" aria-pressed={!deckView} onClick={() => deckPreference.save('grid')}><Grid3X3 aria-hidden="true" /> Grid</button>
-          <button type="button" aria-pressed={deckPreference.value === 'stream-deck'} title="Stream Deck 15-key layout"
-            onClick={() => deckPreference.save('stream-deck')}><LayoutGrid aria-hidden="true" /> Stream Deck</button>
-          <button type="button" aria-label="Stream Deck XL" aria-pressed={deckPreference.value === 'stream-deck-xl'} title="Stream Deck XL layout"
-            onClick={() => deckPreference.save('stream-deck-xl')}>XL</button>
-          <button type="button" aria-label="Stream Deck Neo" aria-pressed={deckPreference.value === 'stream-deck-neo'} title="Stream Deck Neo layout"
-            onClick={() => deckPreference.save('stream-deck-neo')}>Neo</button>
+          <button type="button" aria-pressed={surfacePreference.value === 'grid'} onClick={() => surfacePreference.save('grid')}><Grid3X3 aria-hidden="true" /> Grid</button>
+          <button type="button" aria-pressed={apcView} title="Akai APC mini MK2 layout (experimental hardware profile)"
+            onClick={() => surfacePreference.save('apc')}>APC mini</button>
+          <button type="button" aria-pressed={surfacePreference.value === 'stream-deck'} title="Stream Deck 15-key layout"
+            onClick={() => surfacePreference.save('stream-deck')}><LayoutGrid aria-hidden="true" /> Stream Deck</button>
+          <button type="button" aria-label="Stream Deck XL" aria-pressed={surfacePreference.value === 'stream-deck-xl'} title="Stream Deck XL layout"
+            onClick={() => surfacePreference.save('stream-deck-xl')}>XL</button>
+          <button type="button" aria-label="Stream Deck Neo" aria-pressed={surfacePreference.value === 'stream-deck-neo'} title="Stream Deck Neo layout"
+            onClick={() => surfacePreference.save('stream-deck-neo')}>Neo</button>
         </div>
         {padFocused ? <button className="textButton" onClick={audio.toggle} aria-pressed={audio.enabled}
           aria-label="Sound" title={audio.enabled ? 'Mute all sound' : 'Enable sound'}>
@@ -170,13 +173,14 @@ export function LiveApp() {
             <MousePointer2 aria-hidden="true" /><div><small>YOUR TURN · SIMULATION</small>
             <strong>{demoGuidance.label}</strong><span>{deckView
               ? demoGuidance.event === 'select' ? `Session key ${Number(demoGuidance.slot) + 1}` : `${demoGuidance.action === 'approve' ? 'Approve' : 'Reject'} key for the selected session`
-              : demoGuidance.detail}</span></div>
+              : apcView && demoGuidance.event === 'action' ? 'Top row of RGB pads' : demoGuidance.detail}</span></div>
           </div> : null}
-          {deckView ? <StreamDeckSurface live includeRetry model={deckModel(deckPreference.value)} view={view} disabled={!live.controlsReady}
+          {deckView ? <StreamDeckSurface live includeRetry model={deckModel(surfacePreference.value)} view={view} disabled={!live.controlsReady}
             showMode={showMode} performanceFrame={performance} performanceAct={live.experience?.detail} performanceCaption={live.experience?.caption ?? live.experience?.title}
             guidedSlot={demoGuidance?.slot} guidedAction={demoGuidance?.action}
             onAction={live.sendAction} onSelect={live.selectSession} /> : <VirtualSurface
             disabled={!live.controlsReady}
+            variant={apcView ? 'apc' : 'virtual'}
             frame={showMode ? empty.frame : frame}
             performanceFrame={performance}
             showMode={showMode}

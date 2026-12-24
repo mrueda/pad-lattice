@@ -13,8 +13,8 @@ permission request stay in Codex, where you review them before deciding.
 <DesktopWalkthrough />
 
 Choose a virtual or physical surface in the [Device Catalog](./device-catalog.md).
-All connected surfaces share the same selected conversation. On the desktop,
-browser, and Launchpad, the main grid shows the selected session and the right
+All connected surfaces share the same selected conversation. On grid
+controllers, the main grid shows the selected session and the right
 rail selects sessions. On [Stream Deck](./stream-deck.md), **one Session key
 represents one Codex conversation**: its name and color identify it, and its
 glyph shows its state. Press it to select; separate action keys name their target.
@@ -43,8 +43,8 @@ for the complete color and symbol reference.
 
 When Codex requests permission:
 
-1. Find the session with an amber approval status: a right-side Agent Scene on
-   a grid surface, or a Stream Deck Session key showing an amber **!**.
+1. Find the amber status light next to a Scene button (column 7 on the
+   [APC mini MK2](./apc.md)), or a Stream Deck Session key showing an amber **!**.
 2. Select that session. On Stream Deck, its key gains a white border.
 3. Read its request in Codex, then press the lit green **Approve** or red
    **Reject** control. Stream Deck action keys also show the selected session's name.

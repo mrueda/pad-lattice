@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {compileVisualFrame} from '../src/surfaceModel';
 import type {DemoManifest, SurfaceView} from '../src/types';
 
-for (const model of ['Stream Deck', 'Stream Deck XL', 'Stream Deck Neo']) {
+for (const model of ['APC mini', 'Stream Deck', 'Stream Deck XL', 'Stream Deck Neo']) {
 test(`desktop demo guides both decisions on ${model}`, async ({page}) => {
   const manifest = JSON.parse(readFileSync(new URL('../public/experiences/demo-v1.json', import.meta.url), 'utf8')) as DemoManifest;
   let index = -1;
@@ -81,20 +81,21 @@ test(`desktop demo guides both decisions on ${model}`, async ({page}) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({path: test.info().outputPath('demo-select.png'), fullPage: true});
   await page.getByRole('group', {name: 'Surface layout'}).getByRole('button', {name: model, exact: true}).click();
-  const deck = page.getByLabel('Stream Deck-style control surface');
-  await expect(page.locator('.liveDemoCue')).toContainText('Session key 1');
-  await expect(deck.getByRole('button', {name: 'Select Reviewer'})).toHaveClass(/guidedControl/);
-  await deck.getByRole('button', {name: 'Select Reviewer'}).click();
+  const apc = model === 'APC mini';
+  const surfaceView = page.getByLabel(apc ? 'Akai APC mini MK2 layout' : 'Stream Deck-style control surface');
+  await expect(page.locator('.liveDemoCue')).toContainText(apc ? 'Scene 1 on the right' : 'Session key 1');
+  await expect(surfaceView.getByRole('button', {name: 'Select Reviewer'})).toHaveClass(/guidedControl/);
+  await surfaceView.getByRole('button', {name: 'Select Reviewer'}).click();
   await expect(page.locator('.liveDemoCue')).toContainText('Approve Reviewer');
-  await expect(page.locator('.liveDemoCue')).toContainText('Approve key for the selected session');
-  await expect(deck.getByRole('button', {name: 'Approve', exact: true})).toHaveClass(/guidedControl/);
+  await expect(page.locator('.liveDemoCue')).toContainText(apc ? 'Top row of RGB pads' : 'Approve key for the selected session');
+  await expect(surfaceView.getByRole('button', {name: 'Approve', exact: true})).toHaveClass(/guidedControl/);
   await page.screenshot({path: test.info().outputPath('demo-approve.png'), fullPage: true});
-  await deck.getByRole('button', {name: 'Approve', exact: true}).click();
+  await surfaceView.getByRole('button', {name: 'Approve', exact: true}).click();
   await expect(page.locator('.liveDemoCue')).toContainText('Select Tests');
-  await deck.getByRole('button', {name: 'Select Tests', exact: true}).click();
+  await surfaceView.getByRole('button', {name: 'Select Tests', exact: true}).click();
   await expect(page.locator('.liveDemoCue')).toContainText('Reject Tests');
-  await expect(deck.getByRole('button', {name: 'Reject', exact: true})).toHaveClass(/guidedControl/);
-  await deck.getByRole('button', {name: 'Reject', exact: true}).click();
+  await expect(surfaceView.getByRole('button', {name: 'Reject', exact: true})).toHaveClass(/guidedControl/);
+  await surfaceView.getByRole('button', {name: 'Reject', exact: true}).click();
   await expect(page.locator('.liveDemoCue')).toHaveCount(0);
   await page.getByRole('button', {name: 'Back to live pad', exact: true}).click();
   await expect(page.locator('.liveDemoCue')).toHaveCount(0);

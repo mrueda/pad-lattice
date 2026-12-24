@@ -49,7 +49,8 @@ See [Control Codex](./control-codex.md) for the symbols and action limits.
 
 See the [Device Catalog](./device-catalog.md) for supported and experimental hardware.
 
-- **Launchpad:** connect it over USB, then use **Settings > Devices > MIDI controllers > Connect**.
+- **MIDI controllers:** connect over USB, then select the [Launchpad](./launchpad.md),
+  [Push 3](./push.md), or [APC mini MK2](./apc.md) profile in **Settings > Devices > MIDI controllers**.
 - **Elgato Stream Deck, XL, or Neo:** install the plugin and pair
   once through **Settings > Devices > Stream Deck**. Follow [Stream Deck setup](./stream-deck.md#connect).
 - **Phone or tablet:** use **Settings > Devices > Browsers** to enable network access on

@@ -5,12 +5,14 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from pad_lattice.devices.apc_mini_mk2 import ApcMiniMk2Surface
 from pad_lattice.devices.midi_grid import (
     MidiGridSurface,
     list_midi_ports,
     open_midi_grid_surface,
 )
 from pad_lattice.devices.profiles import (
+    APC_MINI_MK2_DRIVER,
     DeviceCandidate,
     DeviceProfile,
     ProfileCatalog,
@@ -105,7 +107,15 @@ def open_resolved_surface(
     startup_greeting: str | None,
     scroll_delay: float,
 ) -> MidiGridSurface:
-    if device.profile.driver != "midi.palette-grid":
+    if device.profile.driver == APC_MINI_MK2_DRIVER:
+        # The Notes port can emit the same pitches as the approval pads.
+        if not (matching_ports([device.input_name], device.profile.input_patterns)
+                and matching_ports([device.output_name], device.profile.output_patterns)):
+            raise ProfileError("Choose the APC mini MK2 Control ports (first pair), not Notes.")
+        surface_type = ApcMiniMk2Surface
+    elif device.profile.driver == "midi.palette-grid":
+        surface_type = MidiGridSurface
+    else:
         raise ProfileError(f"unsupported driver: {device.profile.driver}")
     return open_midi_grid_surface(
         device.profile,
@@ -113,6 +123,7 @@ def open_resolved_surface(
         output_name=device.output_name,
         startup_greeting=startup_greeting,
         scroll_delay=scroll_delay,
+        surface_type=surface_type,
     )
 
 

@@ -45,6 +45,7 @@ const sidebars: SidebarsConfig = {
           items: [
             {type: 'doc', id: 'usage/launchpad', label: 'Novation Launchpad'},
             {type: 'doc', id: 'usage/push', label: 'Ableton Push 3'},
+            {type: 'doc', id: 'usage/apc', label: 'Akai APC mini MK2'},
             {type: 'doc', id: 'usage/stream-deck', label: 'Elgato Stream Deck'},
           ],
         },

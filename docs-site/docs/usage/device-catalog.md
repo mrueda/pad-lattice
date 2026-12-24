@@ -4,7 +4,8 @@ Choose how you want to see and control your Codex CLI sessions. **No MIDI
 hardware is required.** Start with [How It Works](./control-codex.md) for the
 shared workflow; the entries below explain each surface's setup and layout.
 
-Already own hardware? Go directly to [Novation Launchpad](./launchpad.md) or
+Already own hardware? Go directly to [Novation Launchpad](./launchpad.md),
+[Ableton Push 3](./push.md), [Akai APC mini MK2](./apc.md), or
 [Elgato Stream Deck](./stream-deck.md).
 
 ![Desktop, browser, and physical surfaces sharing Codex sessions](/img/control-surfaces-overview.svg)
@@ -28,6 +29,7 @@ to it or to the independent [CLI service](./cli.md).
 | [**Novation Launchpad Mini Mk3**](./launchpad.md) | Same visual layout, model-specific MIDI profile | Experimental: hardware testing needed |
 | [**Novation Launchpad Pro Mk3**](./launchpad.md) | Same visual layout, model-specific MIDI profile | Experimental: hardware testing needed |
 | [**Ableton Push 3**](./push.md) | USB User Mode: 8x8 grid, actions below the display, right-side session selectors | Experimental: hardware testing needed |
+| [**Akai APC mini MK2**](./apc.md) | Session View: top-row actions, compact glyph, separate status and identity columns | Experimental: hardware testing needed |
 | [**Elgato Stream Deck (15-key)**](./stream-deck.md) | Eight Session keys and separate actions | Physically tested: macOS host with Ubuntu VM |
 | [**Elgato Stream Deck XL**](./stream-deck.md#stream-deck-xl) | Eight Session keys and separate actions, 32 keys total | Experimental; hardware testing needed |
 | [**Elgato Stream Deck Neo**](./stream-deck.md#stream-deck-neo) | Eight sessions across two pages, with actions on each | Experimental; hardware testing needed |

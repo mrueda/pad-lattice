@@ -80,9 +80,9 @@ A VM may need port forwarding. Follow [Connect Screens](../usage/connect-browser
 <details>
 <summary>Which Hardware Is Tested?</summary>
 
-The Launchpad Pro Mk1 is physically tested. Mini Mk3, Pro Mk3, and the Stream
-Deck plugin remain experimental. The [Device Catalog](../usage/device-catalog.md)
-lists their requirements, limitations, and how to help test or add a device.
+The Launchpad Pro Mk1 and 15-key Stream Deck are physically tested. The
+Launchpad Mini Mk3 and Pro Mk3, Push 3, APC mini MK2, Stream Deck XL and Neo
+are experimental. See the [Device Catalog](../usage/device-catalog.md) for setup and testing.
 
 </details>
 

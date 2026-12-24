@@ -2,7 +2,7 @@
 
 **Show uses the pad creatively: as a canvas for light, movement, and music.**
 It is separate from controlling agents. It explores what a small grid can
-express beyond status indicators, on a Launchpad or a virtual pad.
+express beyond status indicators, on a MIDI controller or a virtual pad.
 
 The included story, **A Spark Becomes a Constellation**, follows a lone light
 as it finds an idea, a friend, and eventually a community. It lasts about
@@ -14,11 +14,11 @@ as it finds an idea, a friend, and eventually a community. It lasts about
 2. Choose **Demo & Show > Show**.
 3. Enable **Sound** for the music.
 
-A connected Launchpad and paired browsers follow the performance.
+A connected MIDI controller and paired browsers follow the performance.
 Use **Back to live pad** to stop. Only the administrator can start or stop
 playback; connecting a real agent ends the show.
 
-Switch between **Grid** and the Stream Deck layouts while it plays. The 8-, 15-,
+Switch between **Grid**, **APC mini**, and Stream Deck layouts while it plays. The 8-, 15-,
 and 32-key views condense the grid into an animation; the physical Stream Deck plugin
 does not currently play Show.
 
@@ -50,7 +50,9 @@ The top and right buttons become part of the animation, **not controls**:
 - In the finale, colors travel around the grid.
 
 They do not simply copy the grid's colors. The Launchpad Pro Mk1's left and
-bottom buttons stay unused.
+bottom buttons stay unused. On the [APC mini MK2](./apc.md), the buttons
+**below** the grid take the place of the top lights. Both button strips
+are single-color; the grid uses full RGB.
 
 ## Play from the CLI
 

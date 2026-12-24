@@ -75,7 +75,7 @@ See [Connect a Phone, Tablet, or Laptop](./connect-browsers.md) for one or more
 devices, network troubleshooting, and Parallels Desktop. LAN mode is for a
 network you trust; never expose it through a router or use it on public Wi-Fi.
 
-## Physical Launchpad
+## MIDI Controllers
 
 Discover attached hardware and run the supported-device demo:
 
@@ -84,6 +84,15 @@ pad-lattice ports
 pad-lattice devices
 pad-lattice demo
 ```
+
+Experimental devices require an explicit profile. For the [APC mini MK2](./apc.md):
+
+```bash
+pad-lattice demo --profile akai/apc/mini-mk2
+pad-lattice daemon --profile akai/apc/mini-mk2
+```
+
+Run one command at a time. Exit the demo before starting the daemon.
 
 Demo and Show can also run without MIDI:
 
@@ -94,7 +103,7 @@ pad-lattice show --surface web
 
 The tokenized local page opens first. Choose **Start Demo** or **Start Show** there to
 start. Its Sound control is muted by default and belongs only to that browser.
-Use `--surface both` to keep a Launchpad and every browser synchronized.
+Use `--surface both` to keep a MIDI controller and every browser synchronized.
 
 Run normal physical control by itself:
 

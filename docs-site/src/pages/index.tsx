@@ -25,8 +25,8 @@ const featureLinks = [
   },
   {
     label: 'Physical controllers',
-    title: 'Launchpad or Stream Deck',
-    text: 'Use a Launchpad RGB grid or Stream Deck LCD keys. The 15-key Stream Deck is physically tested; XL and Neo need hardware testers.',
+    title: 'Choose a controller',
+    text: 'Try a Launchpad or Stream Deck. Experimental profiles include Ableton Push 3 and Akai APC mini MK2.',
     to: '/docs/usage/device-catalog',
   },
 ];

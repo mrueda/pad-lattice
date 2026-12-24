@@ -5,6 +5,7 @@ import {OpenConversations} from './OpenConversations';
 import {PairedDevices, usePairedDevices} from './PairedDevices';
 import {About} from './About';
 import {HardwareTest} from './HardwareTest';
+import {apcProfile} from './ApcMini';
 import {DeviceIllustration} from './DeviceIllustration';
 
 const settingsPages = [
@@ -37,7 +38,7 @@ interface Status {
     pairing_host?: string; pairing_port?: string; pairing_advertise_host?: string; share_browser_questions?: boolean};
   inputs: string[];
   outputs: string[];
-  profiles: Array<{id: string; status: string}>;
+  profiles: Array<{id: string; name: string; status: string}>;
   midi: string | null;
   midi_error: string | null;
   lan_host: string;
@@ -242,10 +243,10 @@ export function DesktopControls({audioEnabled, onAudio, settingsOpen, onSettings
           </div> : null}
           <div hidden={page !== 'devices'} id="device-panel" role="tabpanel" aria-labelledby={`device-tab-${devicePage}`}>
           <section hidden={devicePage !== 'midi'}>
-            {!hardwareTesting ? <div className="deviceIntro"><DeviceIllustration kind="midi" /><div><h3>MIDI controller</h3>
-              <p>USB MIDI · Grid and scene controls</p></div></div> : <h3>MIDI controller</h3>}
+            {!hardwareTesting ? <div className="deviceIntro"><DeviceIllustration kind={profile === apcProfile ? 'apc' : 'midi'} /><div><h3>MIDI controller</h3>
+              <p>{profile === apcProfile ? 'Session View · Use the first pair of ports (Control), not Notes.' : 'USB MIDI · Grid and scene controls'}</p></div></div> : <h3>MIDI controller</h3>}
             <div hidden={hardwareTesting}>
-            <label>Profile<select aria-label="Profile" disabled={hardwareTesting} value={profile} onChange={(e) => {setProfile(e.target.value); void savePreferences({midi_profile: e.target.value});}}><option value="">Automatic detection</option>{status?.profiles.map((p) => <option key={p.id} value={p.id}>{p.id}{p.status === 'experimental' ? ' (experimental)' : ''}</option>)}</select></label>
+            <label>Profile<select aria-label="Profile" disabled={hardwareTesting} value={profile} onChange={(e) => {setProfile(e.target.value); void savePreferences({midi_profile: e.target.value});}}><option value="">Automatic detection</option>{status?.profiles.map((p) => <option key={p.id} value={p.id}>{p.name}{p.status === 'experimental' ? ' (experimental)' : ''}</option>)}</select></label>
             <label>Input<select aria-label="Input" disabled={hardwareTesting} value={input} onChange={(e) => {setInput(e.target.value); void savePreferences({midi_input: e.target.value});}}><option value="">Automatic detection</option>{input && !status?.inputs.includes(input) ? <option value={input}>{input} (unavailable)</option> : null}{status?.inputs.map((p) => <option key={p}>{p}</option>)}</select></label>
             <label>Output<select aria-label="Output" disabled={hardwareTesting} value={output} onChange={(e) => {setOutput(e.target.value); void savePreferences({midi_output: e.target.value});}}><option value="">Automatic detection</option>{output && !status?.outputs.includes(output) ? <option value={output}>{output} (unavailable)</option> : null}{status?.outputs.map((p) => <option key={p}>{p}</option>)}</select></label>
             <div className="desktopActions"><button className="textButton" title="Refresh devices" aria-label="Refresh devices" disabled={busy || hardwareTesting} onClick={() => void run(refresh)}><RefreshCw /></button>

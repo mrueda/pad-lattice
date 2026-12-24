@@ -129,7 +129,17 @@ class MidiGridSurface:
             for address in (*self.profile.show_top, *self.profile.show_right):
                 self._set_address(address, off)
             self._showing = False
-        self._render_frame(compile_visual_frame(view, self.selector_capacity))
+        frame = compile_visual_frame(view, self.selector_capacity)
+        self._render_state_and_selectors(view, frame)
+        for index, address in enumerate(self.profile.statuses):
+            self._set_address(address, self._resolve_color(frame.statuses[index]))
+        for action, address in self.profile.controls.items():
+            self._set_address(address, self._resolve_color(frame.actions[action]))
+        if self.profile.overflow_indicator is not None:
+            self._set_address(
+                self.profile.overflow_indicator,
+                self._resolve_color(frame.overflow),
+            )
 
     def render_show_frame(self, frame: ShowFrame) -> None:
         if (
@@ -140,6 +150,10 @@ class MidiGridSurface:
         ):
             raise ValueError("show frame does not match the profile's 8x8 plus rails")
 
+        self._send_show_frame(frame)
+        self._showing = True
+
+    def _send_show_frame(self, frame: ShowFrame) -> None:
         if self.profile.show_rgb is not None:
             self._render_rgb_show_frame(frame)
         else:
@@ -150,7 +164,6 @@ class MidiGridSurface:
                 self._set_address(address, self._resolve_color(color.fallback))
             for address, color in zip(self.profile.show_right, frame.right):
                 self._set_address(address, self._resolve_color(color.fallback))
-        self._showing = True
 
     def emit_audio(self, cue: str, slot: int | None) -> None:
         # MIDI grid hardware has no audio output; the host handles sound.
@@ -226,7 +239,7 @@ class MidiGridSurface:
             self._render_text_frame(frames[offset : offset + self.profile.width], color)
             self._sleep(delay)
 
-    def _render_frame(self, frame: VisualFrame) -> None:
+    def _render_state_and_selectors(self, view: SurfaceView, frame: VisualFrame) -> None:
         region = self.profile.state_region
         for y, row in enumerate(frame.state):
             for x, token in enumerate(row):
@@ -238,15 +251,6 @@ class MidiGridSurface:
 
         for index, address in enumerate(self.profile.selectors):
             self._set_address(address, self._resolve_color(frame.selectors[index]))
-        for index, address in enumerate(self.profile.statuses):
-            self._set_address(address, self._resolve_color(frame.statuses[index]))
-        for action, address in self.profile.controls.items():
-            self._set_address(address, self._resolve_color(frame.actions[action]))
-        if self.profile.overflow_indicator is not None:
-            self._set_address(
-                self.profile.overflow_indicator,
-                self._resolve_color(frame.overflow),
-            )
 
     def _render_rgb_show_frame(self, frame: ShowFrame) -> None:
         capability = self.profile.show_rgb
@@ -397,6 +401,7 @@ def open_midi_grid_surface(
     output_name: str,
     startup_greeting: str | None = "HELLO FROM CODEX CLI",
     scroll_delay: float = 0.08,
+    surface_type: type[MidiGridSurface] = MidiGridSurface,
 ) -> MidiGridSurface:
     mido = _import_mido()
     try:
@@ -411,7 +416,7 @@ def open_midi_grid_surface(
         except Exception:
             pass
         raise MidiDeviceError(f"could not open MIDI input {input_name!r}: {exc}") from exc
-    return MidiGridSurface(
+    return surface_type(
         profile,
         output_port=output_port,
         input_port=input_port,
