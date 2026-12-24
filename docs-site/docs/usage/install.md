@@ -135,6 +135,6 @@ removing the CLI. This removes Pad-Lattice entries, not other tools' hooks.
 
 ## Try Without Installing
 
-The [public virtual pad](pathname:///play/) has an autoplay Demo, Sandbox, and
-audiovisual Show. It uses simulated agents and never connects to your local
-Codex conversations.
+In the [public virtual pad](pathname:///play/), watch **Demo**, try **Sandbox**
+with simulated agents, or enjoy **[Show](./visual-show.md)**, a short story told
+in lights. None of these modes connect to your local Codex conversations.

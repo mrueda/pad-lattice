@@ -1,12 +1,19 @@
 # Visual Show
 
-**Show uses the pad creatively: as a canvas for light, movement, and music.**
-It is separate from controlling agents. It explores what a small grid can
-express beyond status indicators, on a MIDI controller or a virtual pad.
+**Can 64 lights tell a story?** Show is the creative side of Pad-Lattice.
+The same grid that draws a question mark when Codex needs you becomes a
+tiny screen for a short film made of light.
 
-The included story, **A Spark Becomes a Constellation**, follows a lone light
-as it finds an idea, a friend, and eventually a community. It lasts about
-43 seconds, with an optional original soundtrack.
+In **A Spark Becomes a Constellation**, a single light finds a companion.
+A storm separates them. Watch how one light calls out and the others answer.
+The story lasts about 43 seconds, with an optional soundtrack.
+
+![Eight scenes showing one spark becoming an idea, finding a friend, surviving a storm, calling a community, and forming the Pad-Lattice constellation](/img/visual-show-storyboard.svg)
+
+**Demo teaches the controls. Show is just for watching.** No agents are
+running in the story, and none of the lights ask you to press a button.
+To watch without hardware, open the [public pad](pathname:///play/), choose
+**Show**, then **Start Show**.
 
 ## Play in Desktop
 
@@ -21,24 +28,6 @@ playback; connecting a real agent ends the show.
 Switch between **Grid**, **APC mini**, and Stream Deck layouts while it plays. The 8-, 15-,
 and 32-key views condense the grid into an animation; the physical Stream Deck plugin
 does not currently play Show.
-
-No hardware is needed. You can also [watch in the public pad](pathname:///play/).
-
-**Demo is different:** Desktop guides you through simulated agent requests;
-the public browser Demo plays those steps automatically. Show is a
-light-and-music exhibition, not a tutorial or a view of agent activity.
-
-## The Story
-
-![Eight scenes showing one spark becoming an idea, finding a friend, surviving a storm, calling a community, and forming the Pad-Lattice constellation](/img/visual-show-storyboard.svg)
-
-A spark becomes an idea, searches for company, and finds a friend. A storm
-breaks their connection. A call brings other lights together, ending in a
-constellation and the letters **PL**.
-
-Colors are chosen for the story, not the normal agent-state meanings.
-The optional score combines piano, sustained strings, echoes, and a synthesized
-voice saying "PAD LATTICE."
 
 ## Outer Rails During Show
 

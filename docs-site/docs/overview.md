@@ -43,11 +43,13 @@ on-screen layout preserves the selected chat; it does not pair a physical device
 
 ## Try It First
 
-The [public playground](pathname:///play/) includes an autoplay Demo, Sandbox, and
-audiovisual Show. **It is a simulation**, not a connection to your local agents.
-Use **Surface** to compare layouts without restarting Demo, Sandbox, or Show.
-Sandbox includes parallel work, requests answered elsewhere, and disconnected
-sessions. Each scenario can be restarted; its activity list records what changed.
+The [public playground](pathname:///play/) is a **simulation**. It never
+connects to your agents. Use **Surface** to compare layouts in any mode.
+
+- **Demo:** watch how to select a session and respond to a request.
+- **Sandbox:** try the controls yourself with simulated sessions.
+- **[Show](./usage/visual-show.md):** watch a story told with 64 lights and
+  optional music. No agents or decisions are involved.
 
 For terminal-based use, see [CLI Setup](./usage/cli.md). For implementation
 details, start with [Architecture](./technical-details/architecture.md).

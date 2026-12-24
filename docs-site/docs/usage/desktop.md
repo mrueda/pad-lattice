@@ -149,8 +149,9 @@ Demo uses two simulated agents: **Reviewer (Scene 1)** for approval, then
 In Desktop, **Try a sample Codex question** lets you explore numbered choices
 without sending an answer to Codex.
 
-**Show** is an audiovisual exhibition, not an agent simulation. Its grid and
-outer lights form one animation; their colors do not represent connected chats.
+**[Show](./visual-show.md)** turns the pad into a canvas for a short story
+told with light and optional music. Just watch: the colors are part of the
+story, not signals from Codex.
 In Stream Deck-style views, 8, 15, or 32 keys display a reduced version of the grid.
 The same Demo and Show work in all desktop layouts. This does not mean
 the physical Stream Deck plugin supports Demo or Show.

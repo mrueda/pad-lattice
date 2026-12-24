@@ -61,9 +61,10 @@ The desktop app manages the service; do not start a second daemon alongside it.
 
 ## Try It Without Codex
 
-Disconnect real conversations, then choose **Demo & Show > Demo** for guided
-interaction or **Demo & Show > Show** for the audiovisual story. Both work without
-MIDI hardware. **Sound** is optional; **Back to live pad** ends the simulation.
+Disconnect real conversations, then open **Demo & Show**. Choose **Demo** to
+practice making decisions or **[Show](./visual-show.md)** to watch the pad tell
+a story with light. Neither needs MIDI hardware. **Sound** is optional;
+**Back to live pad** ends playback.
 
 For a no-installation preview, [try the public pad](pathname:///play/).
 It is a simulation and cannot control your agents.
